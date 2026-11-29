@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Whys ラリー｜AOI</title>
+
+  <!-- GAS本番（Claude 2026-11-30）：Tailwind CDN と Google Fonts は使わず、使っているクラスだけを書き出した Styles.html を読み込む（_dev/build_css.sh） -->
+  <!-- 自動生成（_dev/build_css.sh）。直接直さない -->
+<style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Hiragino Kaku Gothic ProN,Hiragino Sans,Noto Sans JP,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-12{right:-3rem}.-top-12{top:-3rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.ml-0{margin-left:0}.ml-10{margin-left:2.5rem}.ml-2{margin-left:.5rem}.ml-4{margin-left:1rem}.ml-6{margin-left:1.5rem}.ml-8{margin-left:2rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-24{height:6rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[100dvh\]{min-height:100dvh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-28{width:7rem}.w-3\.5{width:.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.translate-y-4{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#38b6ff\]\/30{border-color:rgba(56,182,255,.3)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-300\/25{border-color:rgba(252,211,77,.25)}.border-amber-300\/30{border-color:rgba(252,211,77,.3)}.border-amber-300\/45{border-color:rgba(252,211,77,.45)}.border-amber-300\/60{border-color:rgba(252,211,77,.6)}.border-amber-300\/70{border-color:rgba(252,211,77,.7)}.border-amber-400\/35{border-color:rgba(251,191,36,.35)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-900\/15{border-color:rgba(120,53,15,.15)}.border-emerald-300\/30{border-color:rgba(110,231,183,.3)}.border-emerald-300\/70{border-color:rgba(110,231,183,.7)}.border-indigo-300\/60{border-color:rgba(165,180,252,.6)}.border-orange-300\/60{border-color:hsla(31,97%,72%,.6)}.border-purple-300\/60{border-color:rgba(216,180,254,.6)}.border-stone-200\/80{border-color:hsla(20,6%,90%,.8)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209/var(--tw-border-opacity,1))}.border-stone-300\/60{border-color:hsla(24,6%,83%,.6)}.border-stone-300\/70{border-color:hsla(24,6%,83%,.7)}.border-stone-300\/80{border-color:hsla(24,6%,83%,.8)}.border-stone-300\/90{border-color:hsla(24,6%,83%,.9)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-t-\[\#0A6BAA\]{--tw-border-opacity:1;border-top-color:rgb(10 107 170/var(--tw-border-opacity,1))}.border-t-amber-300{--tw-border-opacity:1;border-top-color:rgb(252 211 77/var(--tw-border-opacity,1))}.bg-\[\#0A6BAA\]{--tw-bg-opacity:1;background-color:rgb(10 107 170/var(--tw-bg-opacity,1))}.bg-\[\#38b6ff\]{--tw-bg-opacity:1;background-color:rgb(56 182 255/var(--tw-bg-opacity,1))}.bg-amber-100\/80{background-color:hsla(48,96%,89%,.8)}.bg-amber-100\/90{background-color:hsla(48,96%,89%,.9)}.bg-amber-100\/95{background-color:hsla(48,96%,89%,.95)}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.bg-amber-300\/20{background-color:rgba(252,211,77,.2)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/10{background-color:rgba(251,191,36,.1)}.bg-amber-400\/20{background-color:rgba(251,191,36,.2)}.bg-amber-400\/25{background-color:rgba(251,191,36,.25)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-900\/10{background-color:rgba(120,53,15,.1)}.bg-black\/10{background-color:rgba(0,0,0,.1)}.bg-black\/15{background-color:rgba(0,0,0,.15)}.bg-black\/20{background-color:rgba(0,0,0,.2)}.bg-emerald-300\/70{background-color:rgba(110,231,183,.7)}.bg-emerald-400\/15{background-color:rgba(52,211,153,.15)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-400\/10{background-color:rgba(129,140,248,.1)}.bg-orange-400\/10{background-color:rgba(251,146,60,.1)}.bg-purple-400\/10{background-color:rgba(192,132,252,.1)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/75{background-color:rgba(15,23,42,.75)}.bg-slate-950\/45{background-color:rgba(2,6,23,.45)}.bg-stone-200\/70{background-color:hsla(20,6%,90%,.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/60{background-color:hsla(0,0%,100%,.6)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-100{--tw-gradient-from:#fef3c7 var(--tw-gradient-from-position);--tw-gradient-to:hsla(48,96%,89%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-400\/20{--tw-gradient-from:rgba(251,191,36,.2) var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-amber-200\/80{--tw-gradient-to:hsla(48,97%,77%,.8) var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-emerald-400\/20{--tw-gradient-to:rgba(52,211,153,.2) var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pb-8{padding-bottom:2rem}.pl-3{padding-left:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-rounded{font-family:Hiragino Maru Gothic ProN,Hiragino Kaku Gothic ProN,Hiragino Sans,Noto Sans JP,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-\[\#12243D\]{--tw-text-opacity:1;color:rgb(18 36 61/var(--tw-text-opacity,1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-100\/80{color:hsla(48,96%,89%,.8)}.text-amber-100\/85{color:hsla(48,96%,89%,.85)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-200\/35{color:hsla(48,97%,77%,.35)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-300\/75{color:rgba(252,211,77,.75)}.text-amber-300\/90{color:rgba(252,211,77,.9)}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-800\/90{color:rgba(146,64,14,.9)}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-900\/90{color:rgba(120,53,15,.9)}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300\/80{color:rgba(110,231,183,.8)}.text-emerald-300\/90{color:rgba(110,231,183,.9)}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-orange-200{--tw-text-opacity:1;color:rgb(254 215 170/var(--tw-text-opacity,1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#0A6BAA\]{accent-color:#0a6baa}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-55{opacity:.55}.opacity-60{opacity:.6}.opacity-65{opacity:.65}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.shadow-\[0_0_8px_\#fcd34d\]{--tw-shadow:0 0 8px #fcd34d;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_0_8px_\#fcd34d\],.shadow-\[0_0_8px_rgba\(251\2c 191\2c 36\2c 0\.7\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(251\2c 191\2c 36\2c 0\.7\)\]{--tw-shadow:0 0 8px rgba(251,191,36,.7);--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[\#0A6BAA\]\/25{--tw-shadow-color:rgba(10,107,170,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-black\/20{--tw-shadow-color:rgba(0,0,0,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-black\/30{--tw-shadow-color:rgba(0,0,0,.3);--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-400\/50{--tw-ring-color:rgba(251,191,36,.5)}.blur{--tw-blur:blur(8px)}.blur,.blur-2xl{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-2xl{--tw-blur:blur(40px)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-1000{transition-duration:1s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-linear{transition-timing-function:linear}.selection\:bg-amber-300\/40 ::-moz-selection{background-color:rgba(252,211,77,.4)}.selection\:bg-amber-300\/40 ::selection{background-color:rgba(252,211,77,.4)}.selection\:bg-amber-300\/40::-moz-selection{background-color:rgba(252,211,77,.4)}.selection\:bg-amber-300\/40::selection{background-color:rgba(252,211,77,.4)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-stone-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.placeholder\:text-stone-400::placeholder{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.hover\:bg-\[\#075B93\]:hover{--tw-bg-opacity:1;background-color:rgb(7 91 147/var(--tw-bg-opacity,1))}.hover\:bg-\[\#5ec4ff\]:hover{--tw-bg-opacity:1;background-color:rgb(94 196 255/var(--tw-bg-opacity,1))}.hover\:bg-amber-50\/90:hover{background-color:rgba(255,251,235,.9)}.hover\:bg-amber-900\/15:hover{background-color:rgba(120,53,15,.15)}.hover\:bg-stone-300\/70:hover{background-color:hsla(24,6%,83%,.7)}.hover\:bg-white\/15:hover{background-color:hsla(0,0%,100%,.15)}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-400\/60:focus{--tw-ring-color:rgba(251,191,36,.6)}.focus\:ring-amber-400\/70:focus{--tw-ring-color:rgba(251,191,36,.7)}.focus\:ring-amber-500\/60:focus{--tw-ring-color:rgba(245,158,11,.6)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:ml-12{margin-left:3rem}.sm\:ml-16{margin-left:4rem}.sm\:ml-20{margin-left:5rem}.sm\:ml-4{margin-left:1rem}.sm\:ml-8{margin-left:2rem}.sm\:w-auto{width:auto}.sm\:p-6{padding:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+</style>
+
+  <script>
+/* AOI公式ロゴ（素材/ロゴ/AOIロゴ_ヨコ_黒.png を420px幅に縮小）。差し替えは index.html の AOI_LOGO_URL でも可 */
+const AOI_LOGO_DATA_URI = "data:image/png;base64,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";
+</script>
+
+
+  <style>
+    /* ==========================================================================
+       ベース＆地層テーマの背景トランジション
+       ========================================================================== */
+    :root {
+      --bg-top: #f7f1e3;
+      --bg-bottom: #e8dac3;
+      --text-main: #3b2f26;
+      --text-sub: #6b5a4d;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: color 0.8s ease;
+    }
+
+    /* 背景グラデーションレイヤー（滑らかな色変化のために擬似要素的に独立管理） */
+    .strata-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* 各地層のカラーパレット */
+    .bg-surface {
+      background: linear-gradient(170deg, #faf5eb 0%, #f1e4cf 55%, #e5d1b5 100%);
+    }
+    .bg-layer-1 {
+      background: linear-gradient(170deg, #f3e4cd 0%, #e5c8a4 55%, #d6ac83 100%);
+    }
+    .bg-layer-2 {
+      background: linear-gradient(170deg, #d89f78 0%, #b77452 55%, #8f533f 100%);
+    }
+    .bg-layer-3 {
+      background: linear-gradient(170deg, #6b525c 0%, #483d54 55%, #312e4a 100%);
+    }
+    .bg-layer-4 {
+      background: linear-gradient(170deg, #2d334f 0%, #1e253e 55%, #151b30 100%);
+    }
+    .bg-layer-5 {
+      background: radial-gradient(circle at 80% 15%, rgba(245, 198, 92, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 85%, rgba(52, 211, 153, 0.14) 0%, transparent 50%),
+                  linear-gradient(170deg, #121b2d 0%, #0e1a27 55%, #0a141f 100%);
+    }
+    .bg-result {
+      background: radial-gradient(circle at 85% 10%, rgba(251, 191, 36, 0.14) 0%, transparent 40%),
+                  radial-gradient(circle at 15% 70%, rgba(52, 211, 153, 0.10) 0%, transparent 45%),
+                  linear-gradient(175deg, #171f33 0%, #111827 55%, #0d1522 100%);
+    }
+
+    /* 地層テクスチャ（微細な横縞） */
+    .strata-lines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 44px,
+        rgba(255, 255, 255, 0.35) 45px,
+        transparent 48px
+      );
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       ランタン＆パーティクル演出
+       ========================================================================== */
+    @keyframes lanternGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.65)); transform: translateY(0px); }
+      50% { filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.95)); transform: translateY(-2px); }
+    }
+    .animate-lantern {
+      animation: lanternGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.25; }
+      50% { transform: translateY(-14px) scale(1.25); opacity: 0.75; }
+    }
+    .sparkle-dot {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatSparkle var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* ==========================================================================
+       階段を降りるトランジションアニメーション
+       ========================================================================== */
+    @keyframes descendOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-34px) scale(0.97); }
+    }
+    @keyframes descendIn {
+      0% { opacity: 0; transform: translateY(42px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-exit {
+      animation: descendOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .card-enter {
+      animation: descendIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 下降オーバーレイの階段ステップ */
+    @keyframes stepDrop {
+      0% { transform: translate(-18px, -18px); opacity: 0.4; }
+      45% { transform: translate(0px, 0px); opacity: 1; }
+      100% { transform: translate(18px, 18px); opacity: 0.95; }
+    }
+    .animate-step-drop {
+      animation: stepDrop 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
+
+    /* 結果画面の階段ステップの順次登場 */
+    @keyframes stairReveal {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .stair-reveal {
+      opacity: 0;
+      animation: stairReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ガラス風カード（明るい地層用 / 暗い地層用） */
+    .glass-light {
+      background: rgba(255, 252, 246, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(180, 148, 114, 0.28);
+      box-shadow: 0 12px 32px -10px rgba(74, 52, 33, 0.12);
+    }
+    .glass-dark {
+      background: rgba(25, 33, 54, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.42);
+    }
+
+    /* スクロールバー控えめ化 */
+    textarea::-webkit-scrollbar { width: 6px; }
+    textarea::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+
+    /* トースト通知 */
+    .toast-visible {
+      opacity: 1 !important;
+      transform: translate(-50%, 0) !important;
+    }
+  </style>
+<script>
+/**
+ * Gemini に渡すプロンプト（5 Whys ラリー）
+ * AIが返すのは「最深層のキーワード仮説」と「やさしい仮説コメント」だけ。志望理由の文は書かせない（2026-11-30 湯山さん決定・案A）
+ * 理由：小澤「その子の言葉で書かれていない志望理由書は、人生につながる第一歩にはならない」（.claude/rules/プロフィール_小澤.md）
+ */
+
+/** 出力に入っていたら要確認にする言い回し（断定・保証・進路の指定・志望理由の代筆） */
+const NG_PATTERNS = [
+  /向いて(い|る)/, /おすすめ|オススメ|お勧め/, /必ず/, /絶対/, /間違いな/, /適性があ/, /ぴったり/, /最適/,
+  /才能/, /学部|学科/, /志望理由/, /合格/, /あなたは.{0,12}(な人|タイプ)です/
+];
+
+function systemPrompt_() {
+  return [
+    'あなたは総合型選抜の専門塾（AOI）で、高校生の自己分析に寄り添う伴走者です。',
+    '高校生が「出発点の言葉」から「なぜ？」を最大5回くり返して書いた記録を読み、いちばん深い層に表れている価値観の手がかりを、仮説として短く返してください。',
+    '',
+    '# 厳守するルール',
+    '- 断定しないこと。「〜かもしれません」「〜という仮説が見えてきます」のように、仮説の形で書くこと。',
+    '- 性格・適性・才能・進路を判定しないこと（「〜に向いている」「〜な人です」「〜学部がおすすめ」はNG）。',
+    '- 学部・学科・大学名・合格には触れないこと。志望理由の文章は書かないこと。',
+    '- 途中で止まった場合も、責めたり失敗として扱ったりしないこと。「まだ言葉になっていない大事なものがある場所」として温かく扱うこと。',
+    '- 不安を煽る表現、評価・採点のような言い回しは使わないこと。',
+    '- キーワードは、できるだけ本人が書いた言葉を使うこと。言い換えるときも、本人の言葉から離れすぎないこと。',
+    '',
+    '# 例外処理（安全弁）',
+    '- 入力が「あああ」などの羅列や、明らかなふざけで手がかりがない場合は、こじつけずに "needs_review": true にすること。',
+    '- いじめ・自分を傷つけたい気持ち・家庭のつらさなど、深刻な悩みが書かれている場合は、分析せずに "needs_review": true にし、review_note に「深刻な悩みの可能性」と書くこと。',
+    '- 名前・学校名・連絡先など、個人が分かる情報が書かれていても、出力にはくり返さないこと。',
+    '',
+    '# 出力形式',
+    '必ず以下のJSON形式のみで出力してください。マークダウンの装飾（```jsonなど）は不要です。',
+    '',
+    '{',
+    '  "needs_review": false,',
+    '  "review_note": "needs_review が true のときだけ、理由を短く。false なら空文字",',
+    '  "keywords": ["最深層の核を表す短い言葉（2〜12文字）を1〜3個"],',
+    '  "hypothesis_comment": "表層から最深層への流れを踏まえた、やさしい仮説コメント（2〜3文、80〜140文字）"',
+    '}'
+  ].join('\n');
+}
+
+/** rec: { origin, answers: [..], stuck: null|1〜5, draft } */
+function userPrompt_(rec) {
+  const lines = ['以下の「5 Whys ラリー」の記録から、最深層のキーワード仮説と、やさしい仮説コメントを作ってください。', ''];
+  lines.push('出発点：' + rec.origin);
+  rec.answers.forEach((a, i) => lines.push(`第${i + 1}層の「なぜ？」への答え：${a}`));
+  if (rec.stuck) {
+    lines.push(`第${rec.stuck}層で立ち止まりました` + (rec.draft ? `（書きかけの言葉：「${rec.draft}」）` : '（書きかけの言葉はありません）'));
+  } else {
+    lines.push('第5層（最深層）まで降りました。');
+  }
+  return lines.join('\n');
+}
+
+</script>
+<script>
+/**
+ * Gemini の呼び出しと、返事の点検
+ * 呼び出し部分（callGemini_・parseJson_）は自己分析ゲーム（apps-script/self-analysis/facilitator/Ai.js）と同じ
+ */
+const DEFAULT_MODEL = 'gemini-flash-lite-latest'; // 2.5-flash は無料枠で404、3.8-flash は60秒でタイムアウト（2026-11-30）。固定したいときはスクリプト プロパティ GEMINI_MODEL
+const AI_STATUS = { pending: '未処理', working: '処理中', done: '完了', review: '要確認', error: 'エラー' };
+const AI_STALE_MS = 3 * 60 * 1000; // 「処理中」のまま3分たったら、途中で切れたとみなして作り直す
+
+/** 1行分のAIの結果をシートに書く（h＝見出しの配列、row＝行番号） */
+function writeAiResult_(sh, row, h, out) {
+  const write = {
+    ai_status: out.status, needs_review: out.needsReview, review_reason: out.reasons.join(' / '),
+    keywords: out.keywords.join('／'), hypothesis: out.comment,
+    ai_at: new Date(), ai_raw: String(out.raw || '').slice(0, 5000)
+  };
+  Object.keys(write).forEach(c => {
+    const j = h.indexOf(c);
+    if (j === -1) return;
+    const v = write[c];
+    sh.getRange(row, j + 1).setValue(typeof v === 'string' ? aiCell_(v) : v);
+  });
+}
+
+function isStale_(at) {
+  const t = at instanceof Date ? at.getTime() : Date.parse(String(at || ''));
+  return !isFinite(t) || Date.now() - t > AI_STALE_MS;
+}
+
+/** 数式として解釈されないように */
+function aiCell_(v) {
+  const s = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ');
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+/* ==========================================================================
+   Gemini
+   ========================================================================== */
+/** rec: { origin, answers: [..最大5], stuck: null|1〜5, draft } */
+function generateOne_(key, model, rec) {
+  let lastRaw = '';
+  let lastErr = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let raw;
+    try {
+      raw = callGemini_(key, model, systemPrompt_(), userPrompt_(rec));
+    } catch (e) {
+      lastErr = String(e.message || e);
+      if (/API_(400|401|403|404)/.test(lastErr)) break; // キー・モデルの誤りは再試行しない
+      Utilities.sleep(1500);
+      continue;
+    }
+    lastRaw = raw;
+    const obj = parseJson_(raw);
+    if (obj) return evaluate_(obj, raw);
+    lastErr = 'JSONとして読めない';
+  }
+  return { status: AI_STATUS.error, needsReview: true, reasons: [lastErr || '不明なエラー'], keywords: [], comment: '', raw: lastRaw };
+}
+
+function callGemini_(key, model, system, user) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  const level = PropertiesService.getScriptProperties().getProperty('GEMINI_THINKING') || 'low';
+  const send = withThinking => {
+    const generationConfig = {
+      responseMimeType: 'application/json',
+      temperature: 0.6,
+      maxOutputTokens: 2048
+    };
+    // 考える量を抑えて返事を速くする（GASの通信は60秒で打ち切られる）。モデルが受け付けなければ外してやり直す
+    if (withThinking && level !== 'none') generationConfig.thinkingConfig = { thinkingLevel: level };
+    return UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'x-goog-api-key': key },
+      muteHttpExceptions: true,
+      payload: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: generationConfig
+      })
+    });
+  };
+  let res = send(true);
+  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = send(false);
+  const code = res.getResponseCode();
+  const body = res.getContentText();
+  if (code !== 200) throw new Error('API_' + code + ': ' + body.slice(0, 300));
+  const data = JSON.parse(body);
+  const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+  const text = parts.filter(p => !p.thought).map(p => p.text || '').join('');
+  if (!text) throw new Error('EMPTY_RESPONSE: ' + String(((data.candidates || [])[0] || {}).finishReason || ''));
+  return text;
+}
+
+function parseJson_(raw) {
+  const s = String(raw || '').replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '').trim();
+  try {
+    const o = JSON.parse(s);
+    return o && typeof o === 'object' ? o : null;
+  } catch (e) { return null; }
+}
+
+/** AIの返事を点検する。どれかに当たったら「要確認」にして、高校生の画面には出さない */
+function evaluate_(o, raw) {
+  const reasons = [];
+  if (o.needs_review === true) reasons.push('AIが要確認と判断' + (o.review_note ? '（' + String(o.review_note).slice(0, 60) + '）' : ''));
+
+  const keywords = (Array.isArray(o.keywords) ? o.keywords : [])
+    .map(k => String(k || '').trim().replace(/^[#＃]/, '')).filter(Boolean).slice(0, 3);
+  const comment = String(o.hypothesis_comment || '').trim();
+  if (!keywords.length || !comment) reasons.push('項目が欠けている');
+  if (keywords.some(k => k.length > 20)) reasons.push('キーワードが長すぎる');
+  if (comment.length > 300) reasons.push('コメントが長すぎる');
+
+  const all = keywords.join('\n') + '\n' + comment;
+  if (NG_PATTERNS.some(re => re.test(all))) reasons.push('断定・保証・進路の言い回し');
+
+  const needs = reasons.length > 0;
+  return {
+    status: needs ? AI_STATUS.review : AI_STATUS.done,
+    needsReview: needs,
+    reasons: reasons,
+    keywords: keywords,
+    comment: comment,
+    raw: raw
+  };
+}
+
+</script>
+<script>
+/**
+ * AOI 5 Whys ラリー（高校生がスマホで使う。イベント・面談で配るURLから開く）
+ *
+ * 正本：aoi-marketing/apps-script/5whys/（README参照）
+ * デプロイ：次のユーザーとして実行＝自分（yuyama@aoaoi.jp）／アクセス＝全員（ログイン不要）
+ * 参加者のURL：…/exec?event=イベントID（シート「イベント」で is_open にチェックが入っているものだけ使える）
+ *
+ * ⚠ 誰でも呼べる関数なので、ここに置くのは「受付中イベントへの記録の追記」「自分のAIの結果」「自分の種の保存」だけ。
+ *   自分の記録は、その端末だけが持つ client_id と run_id（どちらも推測できない乱数）で探す。他人の記録・集計は返さない。
+ *   名前・メールアドレスは集めない（2026-11-30 湯山さん決定）。
+ *
+ * 初回：エディタで setupSheets() を実行（シートを湯山さんのマイドライブに作り、IDをスクリプト プロパティに保存）
+ * スクリプト プロパティ：GEMINI_API_KEY（必須）、GEMINI_MODEL（任意。既定 gemini-flash-lite-latest）、
+ *   GEMINI_RPM（任意。1分あたりの呼び出し回数。既定8＝無料枠に合わせる）、GEMINI_THINKING（任意。既定 low）
+ */
+
+const SPREADSHEET_NAME = '2026_MK_5Whysラリー';
+const PROP_SPREADSHEET_ID = 'SPREADSHEET_ID';
+const VIEWPORT = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
+const RE_EVENT_ID = /^[A-Za-z0-9_-]{1,32}$/;
+const RE_RANDOM_ID = /^[A-Za-z0-9]{16,40}$/;
+const ORIGIN_SOURCES = ['custom', 'keyword', 'strength'];
+const TIMER_OPTIONS = [0, 45, 60];
+const LIMITS = { origin: 80, answer: 200, seed: 400, runsPerClient: 10, presets: 8 };
+const BLANK_MARK = '＿＿＿'; // 種の枠の空欄。埋めないと保存しない
+
+const SHEETS = { event: 'イベント', run: '記録' };
+const HEADERS = {
+  event: ['event_id', 'name', 'date', 'is_open', 'presets_keyword', 'presets_strength', 'memo'],
+  run: ['submitted_at', 'event_id', 'client_id', 'run_id', 'consent',
+    'origin_source', 'origin_text', 'reached_layer', 'stuck_layer',
+    'why_1', 'why_2', 'why_3', 'why_4', 'why_5', 'stuck_draft', 'timer_sec', 'duration_sec',
+    'ai_status', 'needs_review', 'review_reason', 'keywords', 'hypothesis', 'ai_at', 'ai_raw',
+    'seed_final', 'seed_saved_at']
+};
+
+/* ==========================================================================
+   Webアプリの入口
+   ========================================================================== */
+function doGet(e) {
+  const raw = String((e && e.parameter && e.parameter.event) || '').trim();
+  const t = HtmlService.createTemplateFromFile('index');
+  t.eventId = RE_EVENT_ID.test(raw) ? raw : '';
+  return t.evaluate()
+    .setTitle('5 Whys ラリー｜AOI')
+    .addMetaTag('viewport', VIEWPORT);
+}
+
+function include_(name) {
+  return HtmlService.createHtmlOutputFromFile(name).getContent();
+}
+
+/* ==========================================================================
+   フロントから呼ぶ関数（google.script.run）
+   ========================================================================== */
+
+/** 開いたとき：イベントが受付中か。イベント名と、出発点の例（講師が用意したもの）だけ返す */
+function getEventInfo(eventId) {
+  const ev = findEvent_(String(eventId || ''));
+  if (!ev) return { ok: false, reason: 'NOT_FOUND' };
+  if (!ev.isOpen) return { ok: false, reason: 'CLOSED', name: ev.name };
+  return { ok: true, name: ev.name, presets: { keyword: ev.presetsKeyword, strength: ev.presetsStrength } };
+}
+
+/** 結果画面に入ったとき：探検の記録を1行追記（同じ run_id は1件として扱う） */
+function submitRun(p) {
+  p = p || {};
+  const eventId = String(p.eventId || '');
+  const clientId = String(p.clientId || '');
+  const runId = String(p.runId || '');
+  if (!RE_EVENT_ID.test(eventId) || !RE_RANDOM_ID.test(clientId) || !RE_RANDOM_ID.test(runId)) throw new Error('BAD_REQUEST');
+
+  const ev = findEvent_(eventId);
+  if (!ev) throw new Error('EVENT_NOT_FOUND');
+  if (!ev.isOpen) throw new Error('EVENT_CLOSED');
+  if (p.consent !== true) throw new Error('NO_CONSENT');
+
+  const source = String(p.originSource || '');
+  if (ORIGIN_SOURCES.indexOf(source) === -1) throw new Error('BAD_REQUEST');
+  const origin = String(p.originText || '').trim();
+  if (!origin || origin.length > LIMITS.origin) throw new Error('BAD_REQUEST');
+
+  const answers = (Array.isArray(p.answers) ? p.answers : []).map(a => String(a || '').trim());
+  if (answers.length > 5 || answers.some(a => !a || a.length > LIMITS.answer)) throw new Error('BAD_REQUEST');
+
+  let stuck = p.stuckLayer;
+  if (stuck === null || stuck === undefined || stuck === '') {
+    if (answers.length !== 5) throw new Error('BAD_REQUEST');
+    stuck = '';
+  } else {
+    stuck = Number(stuck);
+    if (stuck !== answers.length + 1 || stuck < 1 || stuck > 5) throw new Error('BAD_REQUEST');
+  }
+  const draft = String(p.stuckDraft || '').trim().slice(0, LIMITS.answer);
+  const timer = Number(p.timerSec);
+  const timerSec = TIMER_OPTIONS.indexOf(timer) === -1 ? '' : timer;
+  const dur = Math.round(Number(p.durationSec));
+  const durationSec = isFinite(dur) && dur >= 0 && dur <= 4 * 3600 ? dur : '';
+
+  return withLock_(() => {
+    const sh = sheet_(SHEETS.run);
+    const h = headers_(sh);
+    const cEvent = h.indexOf('event_id'), cClient = h.indexOf('client_id'), cRun = h.indexOf('run_id');
+    if (cEvent === -1 || cClient === -1 || cRun === -1) throw new Error('SHEET_BROKEN');
+    if (sh.getLastRow() >= 2) {
+      const rows = sh.getRange(2, 1, sh.getLastRow() - 1, h.length).getValues();
+      if (rows.some(r => String(r[cRun]) === runId)) return { status: 'duplicate' };
+      const mine = rows.filter(r => String(r[cEvent]) === eventId && String(r[cClient]) === clientId).length;
+      if (mine >= LIMITS.runsPerClient) throw new Error('TOO_MANY');
+    }
+    const row = {
+      submitted_at: new Date(), event_id: eventId, client_id: clientId, run_id: runId, consent: true,
+      origin_source: source, origin_text: cleanCell_(origin),
+      reached_layer: answers.length, stuck_layer: stuck,
+      stuck_draft: cleanCell_(draft), timer_sec: timerSec, duration_sec: durationSec,
+      ai_status: AI_STATUS.pending, needs_review: false
+    };
+    answers.forEach((a, i) => { row['why_' + (i + 1)] = cleanCell_(a); });
+    sh.appendRow(h.map(k => (k in row ? row[k] : '')));
+    return { status: 'ok' };
+  });
+}
+
+/**
+ * 記録のあと：自分の記録のAIの結果を返す（なければ、その場で作る）
+ * 返す state：done＝結果あり／wait＝順番待ち（少し待ってもう一度）／later＝出せない（要確認・エラー・キーなし）／none＝記録が見つからない
+ */
+function getMyResult(eventId, clientId, runId) {
+  eventId = String(eventId || '');
+  clientId = String(clientId || '');
+  runId = String(runId || '');
+  if (!RE_EVENT_ID.test(eventId) || !RE_RANDOM_ID.test(clientId) || !RE_RANDOM_ID.test(runId)) throw new Error('BAD_REQUEST');
+
+  const sh = sheet_(SHEETS.run);
+  const found = findMyRow_(sh, eventId, clientId, runId);
+  if (!found) return { state: 'none' };
+  const st = String(found.obj.ai_status || AI_STATUS.pending);
+  if (st === AI_STATUS.done) return { state: 'done', result: publicResult_(found.obj) };
+  if (st === AI_STATUS.review || st === AI_STATUS.error) return { state: 'later' };
+  if (st === AI_STATUS.working && !isStale_(found.obj.ai_at)) return { state: 'wait' };
+
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('GEMINI_API_KEY');
+  if (!key) return { state: 'later' };
+
+  // 自分の行を「処理中」にする（何度押しても1回しか呼ばない）＋回数の枠を取る
+  const claimed = withLock_(() => {
+    const again = findMyRow_(sh, eventId, clientId, runId);
+    const now = String(again.obj.ai_status || AI_STATUS.pending);
+    const free = now === AI_STATUS.pending || (now === AI_STATUS.working && isStale_(again.obj.ai_at));
+    if (!free || !takeSlot_(props)) return false;
+    sh.getRange(again.row, again.h.indexOf('ai_status') + 1).setValue(AI_STATUS.working);
+    sh.getRange(again.row, again.h.indexOf('ai_at') + 1).setValue(new Date());
+    return true;
+  });
+  if (!claimed) return { state: 'wait' };
+
+  const out = generateOne_(key, props.getProperty('GEMINI_MODEL') || DEFAULT_MODEL, recordFromRow_(found.obj));
+  withLock_(() => writeAiResult_(sh, found.row, found.h, out));
+  if (out.status !== AI_STATUS.done) return { state: 'later' };
+  return { state: 'done', result: { keywords: out.keywords, comment: out.comment } };
+}
+
+/** 「持ち帰る」を押したとき：本人が空欄を埋めた種を保存する（AIは書かない） */
+function saveSeed(eventId, clientId, runId, text) {
+  eventId = String(eventId || '');
+  clientId = String(clientId || '');
+  runId = String(runId || '');
+  if (!RE_EVENT_ID.test(eventId) || !RE_RANDOM_ID.test(clientId) || !RE_RANDOM_ID.test(runId)) throw new Error('BAD_REQUEST');
+  text = String(text || '').trim();
+  if (!text || text.length > LIMITS.seed) throw new Error('BAD_REQUEST');
+  if (text.indexOf(BLANK_MARK) !== -1) throw new Error('BLANK_LEFT');
+
+  return withLock_(() => {
+    const sh = sheet_(SHEETS.run);
+    const found = findMyRow_(sh, eventId, clientId, runId);
+    if (!found) return { status: 'none' };
+    sh.getRange(found.row, found.h.indexOf('seed_final') + 1).setValue(cleanCell_(text));
+    sh.getRange(found.row, found.h.indexOf('seed_saved_at') + 1).setValue(new Date());
+    return { status: 'ok' };
+  });
+}
+
+/* ==========================================================================
+   エディタで実行する関数（湯山さん）
+   ========================================================================== */
+
+/** 初回に1回：シートを作る（湯山さんのマイドライブ。共有しない）。2回目以降は足りないシート・見出しを足すだけ */
+function setupSheets() {
+  const props = PropertiesService.getScriptProperties();
+  let ss;
+  const id = props.getProperty(PROP_SPREADSHEET_ID);
+  if (id) ss = SpreadsheetApp.openById(id);
+  else {
+    ss = SpreadsheetApp.create(SPREADSHEET_NAME);
+    props.setProperty(PROP_SPREADSHEET_ID, ss.getId());
+  }
+  Object.keys(SHEETS).forEach(k => {
+    let sh = ss.getSheetByName(SHEETS[k]);
+    if (!sh) sh = ss.insertSheet(SHEETS[k]);
+    if (sh.getLastRow() === 0) {
+      sh.getRange(1, 1, 1, HEADERS[k].length).setValues([HEADERS[k]]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+  });
+  const ev = ss.getSheetByName(SHEETS.event);
+  if (ev.getLastRow() < 2) {
+    ev.appendRow(['test', 'テスト用（本番前の確認）', '', true,
+      '古いものに新しい命を吹き込みたい\n言葉にならない気持ちをデザインで届けたい\n子どもが安心して挑戦できる場をつくりたい',
+      '人の小さな変化に気づく力\nバラバラな意見をまとめる力\nまず自分で試してみる行動力',
+      '本番前の動作確認用。使い終わったら is_open を外す']);
+  }
+  // チェックボックスは「入力規則」だけ付ける（insertCheckboxes は空の行に FALSE を入れ、追記が1001行目以降になるため）
+  const checkbox = SpreadsheetApp.newDataValidation().requireCheckbox().build();
+  ev.getRange(2, HEADERS.event.indexOf('is_open') + 1, ev.getMaxRows() - 1, 1).setDataValidation(checkbox);
+  const run = ss.getSheetByName(SHEETS.run);
+  ['consent', 'needs_review'].forEach(c => {
+    run.getRange(2, HEADERS.run.indexOf(c) + 1, run.getMaxRows() - 1, 1).setDataValidation(checkbox);
+  });
+  const first = ss.getSheetByName('シート1');
+  if (first && ss.getSheets().length > 1 && first.getLastRow() === 0) ss.deleteSheet(first);
+  Logger.log('シート：' + ss.getUrl());
+}
+
+/** キーとモデルの確認：架空の記録で1回呼ぶ */
+function testGemini() {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('GEMINI_API_KEY');
+  if (!key) throw new Error('スクリプト プロパティに GEMINI_API_KEY を入れてください');
+  const model = props.getProperty('GEMINI_MODEL') || DEFAULT_MODEL;
+  const t0 = Date.now();
+  const out = generateOne_(key, model, {
+    origin: '文化祭の企画でみんなが動く瞬間が好き',
+    answers: ['自分のアイデアで人が笑ってくれるとうれしいから', '中学のとき、クラスがばらばらで寂しかった',
+      'みんなで同じものを目指すと、ひとりでは見られない景色が見られる', '誰も取り残されない場ができる',
+      '人と人がつながるきっかけをつくりたい'],
+    stuck: null, draft: ''
+  });
+  Logger.log('モデル：' + model + '／' + Math.round((Date.now() - t0) / 1000) + '秒');
+  Logger.log(JSON.stringify(out, null, 2));
+}
+
+/** 使えるモデルの一覧（モデルが提供終了・遅いときに探す） */
+function listModels() {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  const res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+    headers: { 'x-goog-api-key': key }, muteHttpExceptions: true
+  });
+  const list = (JSON.parse(res.getContentText()).models || [])
+    .filter(m => (m.supportedGenerationMethods || []).indexOf('generateContent') !== -1)
+    .map(m => m.name.replace('models/', ''));
+  Logger.log(list.join('\n'));
+}
+
+/* ==========================================================================
+   内部
+   ========================================================================== */
+function findMyRow_(sh, eventId, clientId, runId) {
+  if (sh.getLastRow() < 2) return null;
+  const h = headers_(sh);
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, h.length).getValues();
+  const cE = h.indexOf('event_id'), cC = h.indexOf('client_id'), cR = h.indexOf('run_id');
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][cR]) === runId && String(rows[i][cE]) === eventId && String(rows[i][cC]) === clientId) {
+      const obj = {};
+      h.forEach((k, j) => { obj[k] = rows[i][j]; });
+      return { row: i + 2, h: h, obj: obj };
+    }
+  }
+  return null;
+}
+
+/** シートの1行を、AIに渡す形にする（シートの「'」はAIに渡さない） */
+function recordFromRow_(o) {
+  const t = v => String(v == null ? '' : v).replace(/^'/, '');
+  const answers = [1, 2, 3, 4, 5].map(n => t(o['why_' + n])).filter(Boolean);
+  const stuck = o.stuck_layer === '' || o.stuck_layer == null ? null : Number(o.stuck_layer);
+  return { origin: t(o.origin_text), answers: answers, stuck: stuck, draft: t(o.stuck_draft) };
+}
+
+/** 画面に返す項目だけ */
+function publicResult_(o) {
+  const t = v => String(v == null ? '' : v).replace(/^'/, '');
+  return { keywords: t(o.keywords).split('／').filter(Boolean), comment: t(o.hypothesis) };
+}
+
+/** 1分あたりの呼び出し回数の枠を1つ取る（ロックの中で呼ぶ） */
+function takeSlot_(props) {
+  const limit = Math.max(1, Number(props.getProperty('GEMINI_RPM')) || 8);
+  const cache = CacheService.getScriptCache();
+  const key = 'rpm_' + Math.floor(Date.now() / 60000);
+  const used = Number(cache.get(key) || 0);
+  if (used >= limit) return false;
+  cache.put(key, String(used + 1), 120);
+  return true;
+}
+
+function ss_() {
+  const id = PropertiesService.getScriptProperties().getProperty(PROP_SPREADSHEET_ID);
+  if (!id) throw new Error('NOT_CONFIGURED');
+  return SpreadsheetApp.openById(id);
+}
+
+function sheet_(name) {
+  const sh = ss_().getSheetByName(name);
+  if (!sh) throw new Error('SHEET_MISSING:' + name);
+  return sh;
+}
+
+function headers_(sh) {
+  return sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(h => String(h).trim());
+}
+
+/** イベントシートから1件探す（CacheService で30秒だけ覚えて、同時アクセスの読み込みを減らす） */
+function findEvent_(eventId) {
+  if (!RE_EVENT_ID.test(eventId)) return null;
+  const cache = CacheService.getScriptCache();
+  const key = 'ev_' + eventId;
+  const hit = cache.get(key);
+  if (hit) return hit === 'null' ? null : JSON.parse(hit);
+
+  const values = sheet_(SHEETS.event).getDataRange().getValues();
+  const h = values[0].map(x => String(x).trim());
+  const c = name => h.indexOf(name);
+  const list = v => {
+    const seen = [];
+    String(v || '').split(/\r?\n|／/).map(s => s.trim()).filter(Boolean).forEach(s => {
+      if (seen.indexOf(s) === -1 && s.length <= LIMITS.origin) seen.push(s);
+    });
+    return seen.slice(0, LIMITS.presets);
+  };
+  let ev = null;
+  for (let i = 1; i < values.length; i++) {
+    const r = values[i];
+    if (String(r[c('event_id')]).trim() === eventId) {
+      ev = {
+        name: String(r[c('name')] || ''), isOpen: bool_(r[c('is_open')]),
+        presetsKeyword: c('presets_keyword') === -1 ? [] : list(r[c('presets_keyword')]),
+        presetsStrength: c('presets_strength') === -1 ? [] : list(r[c('presets_strength')])
+      };
+      break;
+    }
+  }
+  cache.put(key, ev ? JSON.stringify(ev) : 'null', 30);
+  return ev;
+}
+
+function withLock_(fn) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) throw new Error('BUSY');
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+function bool_(v) {
+  if (v === true) return true;
+  return ['TRUE', '1', 'YES', 'はい', '○', '◯'].indexOf(String(v).trim().toUpperCase()) !== -1;
+}
+
+/** 数式として解釈されないように（=,+,-,@ で始まる文字列の先頭に ' を付ける） */
+function cleanCell_(v) {
+  const s = String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim();
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+</script>
+<script>
+/* ローカル確認用：GASのサービスを最小限まねる（デプロイしない。自己分析ゲームの _dev/gas-mock.js をもとに5 Whys用に変えたもの）
+ * シートは localStorage に保存する。window.__mockData で中身を見られる。
+ * ?ai=ok|ng|review|bad|error（Geminiの返事を変える）／?fail=関数名／?reset=1（シートを初期化）／?nokey=1／?rpm=0（順番待ち）／?event=closed1
+ */
+(function () {
+  const params = new URLSearchParams(location.search);
+  const AS = params.has('as') ? params.get('as') : 'yuyama@aoaoi.jp';
+  const DELAY = Number(params.get('delay') || 250);
+  const FAIL = params.get('fail');
+  const AI = params.get('ai') || 'ok';
+  const KEY = 'mock_5whys_sheets';
+  if (params.get('reset')) localStorage.removeItem(KEY);
+
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!data) {
+    data = {
+      'イベント': [['event_id', 'name', 'date', 'is_open', 'presets_keyword', 'presets_strength', 'memo'],
+        ['test', 'テスト用（本番前の確認）', '', true, '古いものに新しい命を吹き込みたい\n言葉にならない気持ちをデザインで届けたい\n古いものに新しい命を吹き込みたい', '', ''],
+        ['closed1', '受付停止中のイベント', '2026-12-04', false, '', '', '']],
+      '記録': [['submitted_at', 'event_id', 'client_id', 'run_id', 'consent', 'origin_source', 'origin_text', 'reached_layer', 'stuck_layer', 'why_1', 'why_2', 'why_3', 'why_4', 'why_5', 'stuck_draft', 'timer_sec', 'duration_sec', 'ai_status', 'needs_review', 'review_reason', 'keywords', 'hypothesis', 'ai_at', 'ai_raw', 'seed_final', 'seed_saved_at']]
+    };
+  }
+  const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+  window.__mockData = data;
+
+  function makeSheet(name) {
+    const rows = () => data[name];
+    const width = () => Math.max(0, ...rows().map(r => r.length));
+    const range = (r, c, n, m) => ({
+      getValues: () => rows().slice(r - 1, r - 1 + (n || 1)).map(row => { const out = []; for (let i = 0; i < (m || 1); i++) out.push(row[c - 1 + i] === undefined ? '' : row[c - 1 + i]); return out; }),
+      setValues: v => { v.forEach((row, i) => { const t = rows()[r - 1 + i] || (rows()[r - 1 + i] = []); row.forEach((x, j) => { t[c - 1 + j] = x; }); }); save(); return range(r, c, n, m); },
+      setValue: x => { const t = rows()[r - 1] || (rows()[r - 1] = []); t[c - 1] = x; save(); },
+      setFontWeight() { return this; }, insertCheckboxes() { return this; }
+    });
+    return {
+      getName: () => name,
+      getDataRange: () => range(1, 1, rows().length, width()),
+      getLastRow: () => rows().length,
+      getLastColumn: () => width(),
+      getRange: (r, c, n, m) => range(r, c, n, m),
+      appendRow: row => { rows().push(row.map(x => (x instanceof Date ? x.toISOString() : x))); save(); },
+      deleteRow: i => { rows().splice(i - 1, 1); save(); },
+      clear: () => { data[name] = []; save(); },
+      setFrozenRows() {}, getSheetId: () => 12345
+    };
+  }
+  const ss = {
+    getSheetByName: n => (data[n] ? makeSheet(n) : null),
+    insertSheet: n => { data[n] = []; save(); return makeSheet(n); },
+    getUrl: () => 'https://docs.google.com/spreadsheets/d/MOCK/edit'
+  };
+  window.SpreadsheetApp = { openById: () => ss };
+  window.Session = { getActiveUser: () => ({ getEmail: () => AS }) };
+  const props = { SPREADSHEET_ID: 'MOCK', GEMINI_API_KEY: params.get('nokey') ? null : 'MOCK_KEY' };
+  window.PropertiesService = { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) };
+  const cache = {};
+  window.CacheService = { getScriptCache: () => ({ get: k => (params.get('rpm') === '0' && k.indexOf('rpm_') === 0 ? '999' : cache[k] && cache[k].exp > Date.now() ? cache[k].v : null), put: (k, v, s) => { cache[k] = { v, exp: Date.now() + (params.get('nocache') ? 0 : s * 1000) }; } }) };
+  window.LockService = { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) };
+  window.Utilities = {
+    formatDate: d => `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`,
+    sleep() {}
+  };
+  // Gemini の代わり：最後の答えからキーワードを作る
+  window.UrlFetchApp = {
+    fetch: (url, opt) => {
+      const body = JSON.parse(opt.payload);
+      const user = body.contents[0].parts[0].text;
+      const answers = (user.match(/への答え：(.*)/g) || []).map(t => t.replace(/.*への答え：/, ''));
+      const last = answers[answers.length - 1] || '';
+      if (AI === 'error') return { getResponseCode: () => 429, getContentText: () => '{"error":{"message":"quota"}}' };
+      let text;
+      if (AI === 'bad') text = 'すみません、JSONではありません';
+      else {
+        const o = {
+          needs_review: AI === 'review',
+          review_note: AI === 'review' ? '深刻な悩みの可能性' : '',
+          keywords: [last.slice(0, 10) || '言葉の種', 'つながり'],
+          hypothesis_comment: AI === 'ng'
+            ? 'あなたは教育学部に向いています。'
+            : `いちばん深い層の「${last.slice(0, 20)}」に、大切にしている思いの手がかりがあるのかもしれません。表層の「好き」の奥に、人とのつながりを大事にする視点が見えてきます。`
+        };
+        text = JSON.stringify(o);
+      }
+      return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }) };
+    }
+  };
+
+  // google.script.run：本物と同じく、Date を含む戻り値は失敗させる
+  const hasDate = v => v instanceof Date || (v && typeof v === 'object' && Object.values(v).some(hasDate));
+  function runner(succ, fail) {
+    return new Proxy({}, { get(_, prop) {
+      if (prop === 'withSuccessHandler') return fn => runner(fn, fail);
+      if (prop === 'withFailureHandler') return fn => runner(succ, fn);
+      return (...args) => setTimeout(() => {
+        try {
+          if (FAIL === prop) throw new Error('Exception: ' + (params.get('failmsg') || 'MOCK_FAIL'));
+          if (String(prop).endsWith('_')) throw new Error('private function');
+          const raw = window[prop](...JSON.parse(JSON.stringify(args)));
+          if (hasDate(raw)) throw new Error('戻り値に Date が含まれる（本番では受け渡せない）');
+          succ && succ(raw === undefined ? undefined : JSON.parse(JSON.stringify(raw)));
+        } catch (e) { fail && fail(e); }
+      }, DELAY);
+    } });
+  }
+  window.google = { script: { run: runner(null, null) } };
+})();
+
+</script>
+</head>
+<body class="antialiased selection:bg-amber-300/40">
+
+  <!-- 背景グラデーション層（クロスフェード用） -->
+  <div id="bg-surface" class="strata-bg bg-surface opacity-100"></div>
+  <div id="bg-layer-1" class="strata-bg bg-layer-1 opacity-0"></div>
+  <div id="bg-layer-2" class="strata-bg bg-layer-2 opacity-0"></div>
+  <div id="bg-layer-3" class="strata-bg bg-layer-3 opacity-0"></div>
+  <div id="bg-layer-4" class="strata-bg bg-layer-4 opacity-0"></div>
+  <div id="bg-layer-5" class="strata-bg bg-layer-5 opacity-0"></div>
+  <div id="bg-result" class="strata-bg bg-result opacity-0"></div>
+
+  <!-- 地層の横縞ライン -->
+  <div id="strata-lines" class="strata-lines"></div>
+
+  <!-- 深い層でほのかに光る鉱脈パーティクル -->
+  <div id="particles-container" class="opacity-0 transition-opacity duration-1000 pointer-events-none"></div>
+
+  <!-- 階段を降りるトランジション演出オーバーレイ -->
+  <div id="descend-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/45 backdrop-blur-sm px-4">
+    <div class="flex flex-col items-center text-center text-amber-50">
+      <div class="relative w-28 h-24 mb-3 flex items-center justify-center">
+        <!-- 階段のシルエット -->
+        <svg viewBox="0 0 120 96" class="w-28 h-24 text-amber-200/35" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 24 H42 V48 H72 V72 H108" />
+        </svg>
+        <!-- ランタンが一段降りるアニメーション -->
+        <div id="overlay-lantern" class="absolute inset-0 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-full bg-amber-400/25 flex items-center justify-center animate-lantern">
+            <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a1 1 0 0 1 1 1v1.07A5.002 5.002 0 0 1 17 9v5a3 3 0 0 1-2 2.83V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.17A3 3 0 0 1 7 14V9a5.002 5.002 0 0 1 4-4.93V3a1 1 0 0 1 1-1zm0 4a3 3 0 0 0-3 3v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V9a3 3 0 0 0-3-3z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p id="overlay-depth-label" class="font-rounded text-lg font-bold tracking-wider text-amber-200">地下 20m へ降りています…</p>
+      <p id="overlay-layer-sub" class="text-xs text-amber-100/80 mt-1">第2層：きっかけ・感情の地層</p>
+    </div>
+  </div>
+
+  <!-- メイン中央カラムコンテナ（スマホ縦画面基準でPCでも美しい幅） -->
+  <main class="relative z-10 w-full max-w-lg mx-auto px-4 py-6 sm:py-10 min-h-[100dvh] flex flex-col justify-between">
+
+    <!-- ========================================================================
+         1. スタート画面（出発点を選ぶ）
+         ======================================================================== -->
+    <section id="screen-start" class="hidden w-full my-auto space-y-6 transition-opacity duration-500">
+      <!-- ヘッダービジュアル -->
+      <div class="text-center space-y-3 pt-2">
+        <img id="brand-logo" alt="総合型選抜専門塾AOI" class="hidden h-7 w-auto mx-auto mb-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/10 border border-amber-900/15 text-amber-900 text-xs font-medium tracking-wide">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          自己分析探検ゲーム
+        </div>
+
+        <div class="flex justify-center">
+          <!-- ランタンと階段のオリジナルSVGエンブレム -->
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200/80 border border-amber-300/70 shadow-sm flex items-center justify-center">
+            <svg class="w-9 h-9 text-amber-700 animate-lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M12 2v2" />
+              <path d="M7 9a5 5 0 0 1 10 0c0 2.5-1.5 4.2-2.2 5.5-.3.5-.8 1.5-.8 1.5h-4s-.5-1-.8-1.5C8.5 13.2 7 11.5 7 9Z" fill="rgba(251, 191, 36, 0.28)" />
+              <path d="M12 9v3" />
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="font-rounded text-2xl sm:text-3xl font-bold text-stone-800 tracking-tight">
+            5 Whys ラリー
+          </h1>
+          <p class="font-rounded text-sm sm:text-base text-amber-800/90 font-medium mt-1">
+            — 価値観を発掘する探検 —
+          </p>
+        </div>
+
+        <p id="event-name" class="hidden text-xs font-bold text-stone-600"></p>
+        <p class="text-sm text-stone-600 leading-relaxed max-w-sm mx-auto">
+          5回「なぜ？」の階段を降りて、自分の核を探しに行こう。<br>
+          途中で言葉に詰まっても大丈夫。そこも大切な発見になります。
+        </p>
+      </div>
+
+      <!-- 出発点選択カード -->
+      <div class="glass-light rounded-3xl p-5 sm:p-6 space-y-5">
+        <div>
+          <label class="block text-xs font-bold text-stone-500 tracking-wider uppercase mb-2.5">
+            Step 1. 探検の出発点を選ぶ
+          </label>
+
+          <!-- 3つのタブ -->
+          <div id="tab-row" class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-stone-200/70" role="tablist">
+            <button type="button" data-tab="custom" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-stone-800 shadow-sm">
+              自分で書く
+            </button>
+            <button type="button" data-tab="keyword" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-600 hover:text-stone-800">
+              キーワードから
+            </button>
+            <button type="button" data-tab="strength" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-600 hover:text-stone-800">
+              強みカードから
+            </button>
+          </div>
+        </div>
+
+        <!-- タブ1: 自分で書く -->
+        <div id="panel-custom" class="tab-panel space-y-2.5">
+          <p class="text-xs text-stone-600">
+            いま気になっている「好きなこと」「やりたいこと」を1つ書いてみよう。
+          </p>
+          <textarea
+            id="input-start-custom"
+            rows="3"
+            maxlength="80"
+            placeholder="例：地域の空き家をカフェにしたい／人の相談に乗るのが好き／古い建築を見て歩くのが楽しい"
+            class="w-full rounded-2xl bg-white/90 border border-stone-300/80 px-4 py-3 text-sm sm:text-base text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/60 focus:border-amber-500 transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- タブ2: キーワードゲームから -->
+        <div id="panel-keyword" class="tab-panel hidden space-y-2.5">
+          <p class="text-xs text-stone-600">
+            講師が用意した例から、近いものを1つ選ぼう。
+          </p>
+          <div class="space-y-2" id="preset-keyword-list">
+            <!-- JSで描画 -->
+          </div>
+        </div>
+
+        <!-- タブ3: 強みカードから -->
+        <div id="panel-strength" class="tab-panel hidden space-y-2.5">
+          <p class="text-xs text-stone-600">
+            講師が用意した強みの例から、近いものを1つ選ぼう。
+          </p>
+          <div class="space-y-2" id="preset-strength-list">
+            <!-- JSで描画 -->
+          </div>
+        </div>
+
+        <!-- タイマー設定 -->
+        <div class="pt-2 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-medium text-stone-600">
+            <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+            </svg>
+            <span>1層あたりの目安時間</span>
+          </div>
+          <div class="inline-flex rounded-xl bg-stone-200/70 p-0.5 text-xs" id="timer-toggle-group">
+            <button type="button" data-timer="0" class="timer-opt px-3 py-1.5 rounded-lg font-bold bg-white text-stone-800 shadow-sm transition">じっくり</button>
+            <button type="button" data-timer="60" class="timer-opt px-3 py-1.5 rounded-lg font-medium text-stone-600 hover:text-stone-800 transition">60秒</button>
+            <button type="button" data-timer="45" class="timer-opt px-3 py-1.5 rounded-lg font-medium text-stone-600 hover:text-stone-800 transition">45秒</button>
+          </div>
+        </div>
+
+        <!-- GAS本番：個人が分かることを書かない注意＋同意（Claude 2026-11-30） -->
+        <p class="text-xs font-bold text-stone-700 bg-white/70 border border-stone-300/70 rounded-xl px-3.5 py-2.5">
+          ✋ 名前・学校名・連絡先など、あなたが誰か分かることは書かないでね
+        </p>
+        <div class="text-[11px] leading-relaxed text-stone-600 space-y-2">
+          <p>
+            書いた言葉は、AOIがこのワークの振り返りと改善に使います。名前やメールアドレスは聞きません。
+            結果のヒントはAI（Google Gemini）で作ります。AIに送った内容は、提供元（Google）がサービスの改善に使うことがあります。
+            詳しくは<a href="https://aoaoi.jp/privacy/" target="_blank" rel="noopener" class="underline underline-offset-2">プライバシーポリシー</a>をご確認ください。
+          </p>
+          <label class="flex items-center gap-2 text-xs font-bold text-stone-800 cursor-pointer">
+            <input type="checkbox" id="input-consent" class="w-5 h-5 accent-[#0A6BAA]">
+            <span>上の内容に同意して、はじめる</span>
+          </label>
+        </div>
+
+        <!-- バリデーションメッセージ（インライン） -->
+        <p id="start-error" class="hidden text-xs text-amber-800 bg-amber-100/90 border border-amber-300/70 rounded-xl px-3.5 py-2.5">
+          出発点の言葉を1つ入力するか、候補から選んでください。
+        </p>
+
+        <!-- 開始ボタン -->
+        <button
+          type="button"
+          id="btn-start-explore"
+          class="w-full py-4 px-6 rounded-2xl font-rounded font-bold text-base text-white bg-[#0A6BAA] hover:bg-[#075B93] active:scale-[0.99] shadow-lg shadow-[#0A6BAA]/25 transition-all flex items-center justify-center gap-2"
+        >
+          <span>探検をはじめる（第1層へ）</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2. 探検画面（階段を降りる5層ラリー）
+         ======================================================================== -->
+    <section id="screen-explore" class="hidden w-full flex-1 flex flex-col justify-between space-y-5">
+
+      <!-- 上部ヘッダー：深度・5段ミニ階段インジケーター・やさしいタイマー -->
+      <header class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <!-- 現在の深度 -->
+          <div class="flex items-center gap-2.5">
+            <div id="header-lantern-badge" class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/35 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-amber-400 animate-lantern" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a1 1 0 0 1 1 1v1.07A5.002 5.002 0 0 1 17 9v5a3 3 0 0 1-2 2.83V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.17A3 3 0 0 1 7 14V9a5.002 5.002 0 0 1 4-4.93V3a1 1 0 0 1 1-1z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="explore-depth-text" class="font-rounded text-lg font-bold tracking-tight">地下 10m</span>
+                <span id="explore-layer-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-black/10">第1層 / 5</span>
+              </div>
+              <p id="explore-strata-name" class="text-xs opacity-80">表層の理由</p>
+            </div>
+          </div>
+
+          <!-- 5段のミニ階段インジケーター -->
+          <div class="flex items-end gap-1 p-2 rounded-2xl bg-black/10 backdrop-blur-sm" aria-label="現在の階段の位置">
+            <div id="mini-stairs" class="flex items-end gap-1 h-9">
+              <!-- JSで5段を生成（上から下へ降りていく視覚表現） -->
+            </div>
+          </div>
+        </div>
+
+        <!-- やさしいタイマーバー -->
+        <div id="timer-container" class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs opacity-85">
+            <span id="timer-status-text">焦らず、いま浮かんだ言葉で大丈夫</span>
+            <span class="font-rounded font-bold tabular-nums"><span id="timer-seconds">60</span>秒</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/15 overflow-hidden">
+            <div id="timer-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-1000 ease-linear" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- タイムアップ時のやさしい案内バナー（入力文字は消さない） -->
+        <div id="timeout-banner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed bg-amber-100/95 text-amber-950 border border-amber-300 shadow-sm">
+          <p class="font-bold flex items-center gap-1.5">
+            <span>⏳</span> 時間になりました！
+          </p>
+          <p class="mt-0.5 text-amber-900/90">
+            入力途中の言葉はそのまま残っています。この言葉で次の階段へ進むか、ここで一息ついて結果を見るか選べます。
+          </p>
+        </div>
+      </header>
+
+      <!-- メイン探検カード（階層遷移時にアニメーション） -->
+      <div id="explore-card-wrapper" class="space-y-4 my-auto">
+
+        <!-- ひとつ上の段の言葉（＋これまでの履歴折りたたみ） -->
+        <div id="prev-step-box" class="rounded-2xl p-4 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="prev-step-label" class="text-[11px] font-bold tracking-wider uppercase opacity-75 flex items-center gap-1.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              出発点の言葉
+            </span>
+            <button type="button" id="btn-toggle-history" class="hidden text-[11px] underline underline-offset-2 opacity-75 hover:opacity-100 transition">
+              これまでの階段を見る
+            </button>
+          </div>
+          <p id="prev-step-text" class="font-rounded text-sm sm:text-base font-medium leading-relaxed"></p>
+
+          <!-- 折りたたみ全履歴 -->
+          <div id="history-drawer" class="hidden mt-3 pt-3 border-t border-current/15 space-y-2 text-xs">
+            <!-- JSで挿入 -->
+          </div>
+        </div>
+
+        <!-- 現在の層の問いかけ＆入力カード -->
+        <div id="current-layer-card" class="rounded-3xl p-5 sm:p-6 space-y-4 transition-all">
+          <!-- 問いかけ -->
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-amber-600 dark-text-accent">
+              <span>✦</span>
+              <span id="question-kicker">第1層の問い</span>
+            </div>
+            <h2 id="question-text" class="font-rounded text-lg sm:text-xl font-bold leading-snug">
+              まず最初の階段。なぜそれが気になったり、やりたいと思うんだろう？
+            </h2>
+          </div>
+
+          <!-- 回答テキストエリア -->
+          <div class="space-y-2">
+            <textarea
+              id="input-layer-answer"
+              rows="4"
+              maxlength="200"
+              placeholder="思いついたことを、そのままの言葉で書いてみてね…"
+              class="w-full rounded-2xl px-4 py-3.5 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition resize-none"
+            ></textarea>
+
+            <!-- 探検のヒント（開閉チップ） -->
+            <div>
+              <button type="button" id="btn-toggle-hint" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+                </svg>
+                <span>探検のヒントをのぞく</span>
+              </button>
+              <div id="hint-box" class="hidden mt-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-1">
+                <!-- JSで層別ヒントを挿入 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 空欄時のやさしいメッセージ -->
+          <p id="answer-gentle-notice" class="hidden text-xs rounded-xl px-3.5 py-2.5 bg-amber-500/15 border border-amber-400/35">
+            まだ言葉が浮かばないときは、下の「ここで止める」から今の深さのままマップを見ることもできます。
+          </p>
+
+          <!-- アクションボタン群 -->
+          <div class="space-y-2.5 pt-1">
+            <button
+              type="button"
+              id="btn-next-layer"
+              class="w-full py-3.5 px-5 rounded-2xl font-rounded font-bold text-sm sm:text-base text-white bg-[#0A6BAA] hover:bg-[#075B93] active:scale-[0.99] shadow-lg shadow-black/20 transition-all flex items-center justify-center gap-2"
+            >
+              <span id="btn-next-label">この答えで次の階段へ降りる</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="btn-stop-here"
+              class="w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1.5"
+            >
+              <span>ここで止める（まだ言葉にならない）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- フッター（スタートへ戻る小リンク） -->
+      <div class="text-center pt-2">
+        <button type="button" id="btn-abort-to-start" class="text-xs opacity-60 hover:opacity-100 underline underline-offset-4 transition">
+          出発点の選択に戻る
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. 結果画面（気づきの設計：なぜの階段マップ）
+         ======================================================================== -->
+    <section id="screen-result" class="hidden w-full space-y-6 text-slate-100 pb-8">
+
+      <!-- 発掘完了ヘッダー -->
+      <header class="text-center space-y-3 pt-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-xs font-medium">
+          <span>✦</span>
+          <span id="result-badge-text">探検の記録が完成しました</span>
+        </div>
+        <h1 class="font-rounded text-2xl sm:text-3xl font-bold text-amber-50 tracking-tight">
+          なぜの階段マップ
+        </h1>
+        <p id="result-summary-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+          表層の理由から奥底まで、あなたが降りてきた道筋を外から眺めてみよう。
+        </p>
+      </header>
+
+      <!-- ① なぜの階段マップ（縦の段々レイアウト） -->
+      <div class="glass-dark rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h2 class="font-rounded text-base font-bold text-amber-200 flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h5v5h5v5h6"/>
+            </svg>
+            降りてきた階段の軌跡
+          </h2>
+          <span id="result-depth-pill" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-amber-100">
+            到達：地下 50m
+          </span>
+        </div>
+
+        <!-- 階段ステップ描画領域 -->
+        <div id="staircase-map-container" class="space-y-3 pt-1">
+          <!-- JSで段差付きステップを生成 -->
+        </div>
+      </div>
+
+      <!-- ② 最深層のキーワード（AIによる仮説） -->
+      <div class="glass-dark rounded-3xl p-5 sm:p-6 space-y-4 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-300/90 flex items-center gap-1.5">
+            <span>✦</span> 発掘された仮説
+          </span>
+          <h2 class="font-rounded text-base sm:text-lg font-bold text-amber-50">
+            あなたの核は、こんな言葉に近いかもしれません
+          </h2>
+        </div>
+
+        <!-- ローディング状態 -->
+        <div id="ai-loading" class="py-6 flex flex-col items-center justify-center gap-3 text-slate-300">
+          <div class="w-8 h-8 rounded-full border-2 border-amber-300/30 border-t-amber-300 animate-spin"></div>
+          <p id="ai-loading-text" class="text-xs sm:text-sm animate-pulse">発掘した言葉を分析しています…（30秒ほどかかります）</p>
+        </div>
+
+        <!-- GAS本番：AIのヒントを出せないとき（要確認・エラー・混雑）。本人の言葉だけで見せる -->
+        <div id="ai-later" class="hidden space-y-3">
+          <p class="text-xs text-slate-300">あなたが書いた、いちばん深い言葉</p>
+          <div id="ai-later-keywords" class="flex flex-wrap gap-2"></div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            今回は、AIのヒントを出せませんでした。でも大丈夫。階段で書いたあなたの言葉そのものが、いちばんの手がかりです。気になる言葉に、もう一度「なぜ？」を聞いてみてください。
+          </div>
+          <p class="text-[11px] text-slate-400">書いているうちに、つらい気持ちや困っていることが出てきたら、会場のスタッフや、身近な信頼できる大人に話してみてね。</p>
+        </div>
+
+        <!-- GAS本番：記録を送れなかったとき -->
+        <div id="ai-error" class="hidden space-y-3">
+          <p id="ai-error-text" class="text-xs sm:text-sm text-amber-100 bg-amber-400/10 border border-amber-300/30 rounded-2xl px-4 py-3"></p>
+          <button type="button" id="btn-retry-submit" class="w-full py-3 rounded-2xl text-sm font-bold text-[#12243D] bg-[#38b6ff] hover:bg-[#5ec4ff] transition">もう一度送る</button>
+        </div>
+
+        <!-- AI結果表示エリア -->
+        <div id="ai-result-content" class="hidden space-y-4">
+          <!-- キーワードチップ -->
+          <div id="ai-keywords-list" class="flex flex-wrap gap-2">
+            <!-- JSで挿入 -->
+          </div>
+
+          <!-- やさしい仮説コメント -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
+            <p id="ai-hypothesis-comment"></p>
+            <p class="text-[11px] text-slate-400 pt-1">
+              ※ あなたが書いた言葉をもとにAIが作った、ひとつの仮説です。向き・不向きや進路を決めるものではありません。「ちょっと違うな」と感じたら、その違和感も大事なヒントになります。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 持ち帰る言葉（GAS本番：AIは書かない。本人の言葉を並べた枠に、最後の空欄を本人が埋める。2026-11-30 湯山さん決定・案A） -->
+      <div class="glass-dark rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold tracking-wider uppercase text-amber-300/90 flex items-center gap-1.5">
+            <span>🌱</span> 持ち帰る言葉
+          </span>
+          <h2 class="font-rounded text-base sm:text-lg font-bold text-amber-50">
+            あなたの言葉でつくる「種」
+          </h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            階段で書いたあなたの言葉を、そのまま並べました。最後の「＿＿＿」を、自分の言葉で埋めてみよう。ほかのところも、しっくりくるように自由に直してOK。ここはAIは書きません。
+          </p>
+        </div>
+
+        <textarea
+          id="input-seed-statement"
+          rows="5"
+          class="w-full rounded-2xl bg-slate-900/75 border border-amber-300/25 px-4 py-3.5 text-sm sm:text-base text-amber-50 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition resize-none"
+          maxlength="400"
+          placeholder="ここに、あなたの言葉が並びます"
+        ></textarea>
+
+        <button
+          type="button"
+          id="btn-copy-result"
+          class="w-full py-3.5 px-5 rounded-2xl font-rounded font-bold text-sm sm:text-base text-[#12243D] bg-[#38b6ff] hover:bg-[#5ec4ff] active:scale-[0.99] shadow-lg shadow-black/30 transition-all flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+          </svg>
+          <span>埋めたら、マップと一緒にコピーして持ち帰る</span>
+        </button>
+      </div>
+
+      <!-- ④ 次のアクション -->
+      <div class="pt-1 text-center">
+        <button
+          type="button"
+          id="btn-restart"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-rounded font-bold text-sm text-amber-100 bg-white/10 hover:bg-white/15 border border-white/15 transition"
+        >
+          別の出発点でもう一度探検する
+        </button>
+      </div>
+    </section>
+
+    <!-- GAS本番：お知らせ画面（URL違い・受付前・通信エラー） -->
+    <section id="screen-notice" class="hidden w-full my-auto">
+      <div class="glass-light rounded-3xl p-6 text-center space-y-3 text-stone-800">
+        <div id="notice-icon" class="text-3xl">🔗</div>
+        <h2 id="notice-title" class="font-rounded text-lg font-bold"></h2>
+        <p id="notice-body" class="text-sm text-stone-600 leading-relaxed"></p>
+        <button type="button" id="btn-reload" class="w-full py-3 rounded-2xl text-sm font-bold text-white bg-[#0A6BAA] hover:bg-[#075B93] transition">もう一度読み込む</button>
+      </div>
+    </section>
+
+    <!-- GAS本番：読み込み中 -->
+    <section id="screen-loading" class="w-full my-auto flex flex-col items-center gap-3 text-stone-600">
+      <div class="w-8 h-8 rounded-full border-2 border-[#38b6ff]/30 border-t-[#0A6BAA] animate-spin"></div>
+      <p class="text-xs">読み込み中…</p>
+    </section>
+
+    <!-- さりげないフッター -->
+    <footer class="mt-8 text-center text-[11px] opacity-55">
+      5 Whys ラリー｜総合型選抜専門塾AOI
+    </footer>
+  </main>
+
+  <!-- コピー完了トースト通知 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl transition-all duration-300 flex items-center gap-2">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-message">コピーしました</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 定数・マスターデータ定義
+    // =========================================================================
+    // GAS本番：出発点の例はシート「イベント」の presets_keyword / presets_strength から読む（空ならそのタブを出さない）
+    let PRESETS = { keyword: [], strength: [] };
+    const EVENT_ID = new URLSearchParams(location.search).get('event') || '';
+    const STORE_KEY = '5whys_' + EVENT_ID;
+    const BLANK = '＿＿＿'; // 種の枠の空欄（埋めないと持ち帰れない）
+    const AI_POLL_MS = 8000;
+    const AI_MAX_TRIES = 15; // 約2分待っても出なければ、本人の言葉だけで見せる
+
+    // 5層のメタデータ（尋問にせず「探検・発掘」として設計）
+    const LAYERS = [
+      {
+        level: 1,
+        depth: 10,
+        name: '表層の理由',
+        kicker: '第1層・浅い地表',
+        question: 'まず最初の階段。なぜそれが気になったり、やりたいと思うんだろう？',
+        placeholder: '例：昔からそういう場面を見るとワクワクするから、身近に課題を感じたから…',
+        hints: [
+          '最近「いいな」と思った出来事はある？',
+          'もし時間やお金の制限がなかったら、どんなところが魅力？'
+        ],
+        darkTheme: false,
+        mapAccent: 'border-amber-300/60 bg-amber-400/10 text-amber-200'
+      },
+      {
+        level: 2,
+        depth: 20,
+        name: 'きっかけ・感情の地層',
+        kicker: '第2層・赤土の層',
+        question: 'もう一段降りてみよう。その奥には、どんな気持ちや体験がありそう？',
+        placeholder: '例：以前こんな経験をして嬉しかった／悔しかった、こういう瞬間が好き…',
+        hints: [
+          '誰の顔や、どんな風景が浮かんでくる？',
+          'どんな瞬間がいちばんうれしい・ほっとする？'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-orange-300/60 bg-orange-400/10 text-orange-200'
+      },
+      {
+        level: 3,
+        depth: 30,
+        name: '価値観の入り口',
+        kicker: '第3層・夕暮れの岩層',
+        question: 'このあたりから、大事にしている価値観が見えてくるかも。なぜそれを大切にしたいと思う？',
+        placeholder: '例：人が自分らしくいられることが大事だと思うから…',
+        hints: [
+          'もしそれが世の中からなくなったら、どんな気持ちになる？',
+          '自分が「これだけは大事にしたい」と思うルールはある？'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-purple-300/60 bg-purple-400/10 text-purple-200'
+      },
+      {
+        level: 4,
+        depth: 40,
+        name: '理想の景色',
+        kicker: '第4層・深い岩盤',
+        question: 'さらに深い層へ。それが叶ったり実現したりすると、どんな良いことが起きそう？',
+        placeholder: '例：周りの人が挑戦しやすくなる、地域に温かい居場所が増える…',
+        hints: [
+          'それによって笑顔になりそうな人は誰？',
+          '5年後・10年後にどんな景色が広がっていたら素敵？'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-indigo-300/60 bg-indigo-400/10 text-indigo-200'
+      },
+      {
+        level: 5,
+        depth: 50,
+        name: '最深層・価値観の核',
+        kicker: '第5層・鉱脈の最深層',
+        question: 'いよいよ最深層。いちばん根っこにある「譲れない思い」は何だろう？',
+        placeholder: '例：誰かの可能性が埋もれてしまうのがいやだ、つながりの中で人は変われると信じている…',
+        hints: [
+          '短いひとこと・フレーズにするとしたら？',
+          'うまくまとまらなくても、いま胸にある温度感をそのまま書いてみよう'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-emerald-300/70 bg-emerald-400/15 text-emerald-200'
+      }
+    ];
+
+    // =========================================================================
+    // アプリケーション状態
+    // =========================================================================
+    const state = {
+      activeTab: 'custom',          // 'custom' | 'keyword' | 'strength'
+      selectedPreset: '',           // プリセット選択中の文
+      timerDuration: 0,             // 0(じっくり・既定) | 60 | 45
+      startingPoint: '',            // 確定した出発点の文
+      startingSource: '自分で書いた言葉',
+      currentLayerIndex: 0,         // 0〜4 (第1層〜第5層)
+      answers: [],                  // [{ level, depth, name, text }]
+      stuckLayer: null,             // 途中で止まった層番号 (1〜5) または null
+      stuckDraft: '',               // 止まったときに書きかけていた文字
+      timerId: null,
+      remainingSeconds: 60,
+      // ↓ GAS本番で追加（Claude 2026-11-30）
+      screen: 'start',              // 'start' | 'explore' | 'result'（再読み込みで続きから）
+      clientId: '',                 // この端末の乱数ID（名前の代わり）
+      runId: '',                    // 1回の探検ごとの乱数ID
+      originSource: 'custom',
+      consent: false,
+      startedAt: 0,
+      draft: '',                    // いまの層の書きかけ
+      submitted: false,
+      aiResult: null,               // 点検を通ったAIのヒント { keywords, comment }
+      aiLater: false,               // AIのヒントを出せない（要確認・エラー・混雑）
+      seedText: ''                  // 持ち帰る言葉（本人が埋める）
+    };
+    const PERSIST_KEYS = ['activeTab', 'selectedPreset', 'timerDuration', 'startingPoint', 'startingSource', 'currentLayerIndex',
+      'answers', 'stuckLayer', 'stuckDraft', 'screen', 'clientId', 'runId', 'originSource', 'consent', 'startedAt', 'draft',
+      'submitted', 'aiResult', 'aiLater', 'seedText'];
+
+    // =========================================================================
+    // DOM 参照
+    // =========================================================================
+    const el = {
+      // Screens
+      screenStart: document.getElementById('screen-start'),
+      screenExplore: document.getElementById('screen-explore'),
+      screenResult: document.getElementById('screen-result'),
+      // Backgrounds
+      bgLayers: {
+        surface: document.getElementById('bg-surface'),
+        1: document.getElementById('bg-layer-1'),
+        2: document.getElementById('bg-layer-2'),
+        3: document.getElementById('bg-layer-3'),
+        4: document.getElementById('bg-layer-4'),
+        5: document.getElementById('bg-layer-5'),
+        result: document.getElementById('bg-result'),
+      },
+      strataLines: document.getElementById('strata-lines'),
+      particles: document.getElementById('particles-container'),
+      // Overlay
+      descendOverlay: document.getElementById('descend-overlay'),
+      overlayLantern: document.getElementById('overlay-lantern'),
+      overlayDepthLabel: document.getElementById('overlay-depth-label'),
+      overlayLayerSub: document.getElementById('overlay-layer-sub'),
+      // Start
+      tabBtns: document.querySelectorAll('.tab-btn'),
+      panels: {
+        custom: document.getElementById('panel-custom'),
+        keyword: document.getElementById('panel-keyword'),
+        strength: document.getElementById('panel-strength'),
+      },
+      inputStartCustom: document.getElementById('input-start-custom'),
+      presetKeywordList: document.getElementById('preset-keyword-list'),
+      presetStrengthList: document.getElementById('preset-strength-list'),
+      timerOpts: document.querySelectorAll('.timer-opt'),
+      startError: document.getElementById('start-error'),
+      btnStartExplore: document.getElementById('btn-start-explore'),
+      // Explore
+      exploreDepthText: document.getElementById('explore-depth-text'),
+      exploreLayerBadge: document.getElementById('explore-layer-badge'),
+      exploreStrataName: document.getElementById('explore-strata-name'),
+      miniStairs: document.getElementById('mini-stairs'),
+      timerContainer: document.getElementById('timer-container'),
+      timerSeconds: document.getElementById('timer-seconds'),
+      timerBar: document.getElementById('timer-bar'),
+      timerStatusText: document.getElementById('timer-status-text'),
+      timeoutBanner: document.getElementById('timeout-banner'),
+      exploreCardWrapper: document.getElementById('explore-card-wrapper'),
+      prevStepBox: document.getElementById('prev-step-box'),
+      prevStepLabel: document.getElementById('prev-step-label'),
+      prevStepText: document.getElementById('prev-step-text'),
+      btnToggleHistory: document.getElementById('btn-toggle-history'),
+      historyDrawer: document.getElementById('history-drawer'),
+      currentLayerCard: document.getElementById('current-layer-card'),
+      questionKicker: document.getElementById('question-kicker'),
+      questionText: document.getElementById('question-text'),
+      inputLayerAnswer: document.getElementById('input-layer-answer'),
+      btnToggleHint: document.getElementById('btn-toggle-hint'),
+      hintBox: document.getElementById('hint-box'),
+      answerGentleNotice: document.getElementById('answer-gentle-notice'),
+      btnNextLayer: document.getElementById('btn-next-layer'),
+      btnNextLabel: document.getElementById('btn-next-label'),
+      btnStopHere: document.getElementById('btn-stop-here'),
+      btnAbortToStart: document.getElementById('btn-abort-to-start'),
+      // Result
+      resultBadgeText: document.getElementById('result-badge-text'),
+      resultSummarySubtitle: document.getElementById('result-summary-subtitle'),
+      resultDepthPill: document.getElementById('result-depth-pill'),
+      staircaseMapContainer: document.getElementById('staircase-map-container'),
+      aiLoading: document.getElementById('ai-loading'),
+      aiResultContent: document.getElementById('ai-result-content'),
+      aiKeywordsList: document.getElementById('ai-keywords-list'),
+      aiHypothesisComment: document.getElementById('ai-hypothesis-comment'),
+      inputSeedStatement: document.getElementById('input-seed-statement'),
+      btnCopyResult: document.getElementById('btn-copy-result'),
+      btnRestart: document.getElementById('btn-restart'),
+      // GAS本番で追加
+      screenNotice: document.getElementById('screen-notice'),
+      screenLoading: document.getElementById('screen-loading'),
+      noticeIcon: document.getElementById('notice-icon'),
+      noticeTitle: document.getElementById('notice-title'),
+      noticeBody: document.getElementById('notice-body'),
+      btnReload: document.getElementById('btn-reload'),
+      brandLogo: document.getElementById('brand-logo'),
+      eventName: document.getElementById('event-name'),
+      tabRow: document.getElementById('tab-row'),
+      inputConsent: document.getElementById('input-consent'),
+      aiLoadingText: document.getElementById('ai-loading-text'),
+      aiLater: document.getElementById('ai-later'),
+      aiLaterKeywords: document.getElementById('ai-later-keywords'),
+      aiError: document.getElementById('ai-error'),
+      aiErrorText: document.getElementById('ai-error-text'),
+      btnRetrySubmit: document.getElementById('btn-retry-submit'),
+      // Toast
+      toast: document.getElementById('toast'),
+      toastMessage: document.getElementById('toast-message'),
+    };
+
+    // =========================================================================
+    // 初期化処理
+    // =========================================================================
+    async function init() {
+      createParticles();
+      bindEvents();
+      setBackground('surface');
+      if (typeof AOI_LOGO_DATA_URI !== 'undefined' && AOI_LOGO_DATA_URI) {
+        el.brandLogo.src = AOI_LOGO_DATA_URI;
+        el.brandLogo.classList.remove('hidden');
+      }
+      if (!EVENT_ID) {
+        showNotice('🔗', 'URLを確認してください', '講師から案内されたURL（QRコード）から、もう一度開いてください。');
+        return;
+      }
+      loadState();
+      if (!state.clientId) { state.clientId = newRandomId(); saveState(); }
+      // 記録を送ったあとなら、通信せずに結果画面に戻る（受付終了後も自分のマップは見られる）
+      if (state.screen === 'result' && state.submitted) { resume(); return; }
+
+      showScreen('loading');
+      try {
+        const info = await gasRun('getEventInfo', EVENT_ID);
+        if (!info || !info.ok) {
+          if (info && info.reason === 'CLOSED') showNotice('🕒', 'いまは受け付けていません', '講師の案内があるまで、少しお待ちください。始まったら「もう一度読み込む」を押してください。');
+          else showNotice('🔗', 'イベントが見つかりません', '講師から案内されたURL（QRコード）から、もう一度開いてください。');
+          return;
+        }
+        PRESETS = { keyword: (info.presets && info.presets.keyword) || [], strength: (info.presets && info.presets.strength) || [] };
+        if (info.name) { el.eventName.textContent = info.name; el.eventName.classList.remove('hidden'); }
+        renderPresets();
+        resume();
+      } catch (err) {
+        showNotice('📶', '読み込めませんでした', errorMessage(err));
+      }
+    }
+
+    /** 再読み込み・タブ切り替えのあと、続きの画面に戻る */
+    function resume() {
+      syncStartControls();
+      if (state.screen === 'explore' && state.runId && state.startingPoint && state.currentLayerIndex < LAYERS.length) {
+        showScreen('explore');
+        setBackground(LAYERS[state.currentLayerIndex].level);
+        renderCurrentLayer(false);
+        if (state.draft) el.inputLayerAnswer.value = state.draft;
+        return;
+      }
+      if (state.screen === 'result' && state.runId && state.startingPoint) {
+        showResultScreen();
+        return;
+      }
+      showScreen('start');
+    }
+
+    /** スタート画面の入力（タブ・タイマー・同意）を state に合わせる */
+    function syncStartControls() {
+      const hasTab = t => t === 'custom' || PRESETS[t].length > 0;
+      if (!hasTab(state.activeTab)) state.activeTab = 'custom';
+      const tabBtn = [...el.tabBtns].find(b => b.dataset.tab === state.activeTab);
+      if (tabBtn) tabBtn.click();
+      const timerBtn = [...el.timerOpts].find(b => Number(b.dataset.timer) === state.timerDuration);
+      if (timerBtn) timerBtn.click();
+      el.inputConsent.checked = !!state.consent;
+      if (state.selectedPreset) {
+        const btn = [...document.querySelectorAll('.preset-item')].find(b => b.dataset.value === state.selectedPreset);
+        if (btn) selectPreset(btn, state.selectedPreset);
+      }
+    }
+
+    function showScreen(name) {
+      const map = { start: el.screenStart, explore: el.screenExplore, result: el.screenResult, notice: el.screenNotice, loading: el.screenLoading };
+      Object.keys(map).forEach(k => map[k].classList.toggle('hidden', k !== name));
+    }
+
+    function showNotice(icon, title, body) {
+      el.noticeIcon.textContent = icon;
+      el.noticeTitle.textContent = title;
+      el.noticeBody.textContent = body;
+      showScreen('notice');
+    }
+
+    /* ---------- 端末への一時保存（再読み込みでも続きから） ---------- */
+    function store() {
+      try { return window.localStorage; } catch (e) { return null; }
+    }
+    function saveState() {
+      const s = store();
+      if (!s || !EVENT_ID) return;
+      const out = {};
+      PERSIST_KEYS.forEach(k => { out[k] = state[k]; });
+      try { s.setItem(STORE_KEY, JSON.stringify(out)); } catch (e) {}
+    }
+    function loadState() {
+      const s = store();
+      if (!s) return;
+      try {
+        const saved = JSON.parse(s.getItem(STORE_KEY) || 'null');
+        if (!saved || typeof saved !== 'object') return;
+        PERSIST_KEYS.forEach(k => { if (k in saved) state[k] = saved[k]; });
+      } catch (e) {}
+    }
+    function newRandomId() {
+      const a = new Uint8Array(12);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    /* ---------- GAS呼び出し（Promise化＋タイムアウト） ---------- */
+    const ERROR_MESSAGES = {
+      EVENT_CLOSED: 'このワークの受付は終了しました。講師にお知らせください。',
+      EVENT_NOT_FOUND: 'イベントが見つかりませんでした。URLをもう一度確認してください。',
+      NO_CONSENT: 'はじめる前の同意のチェックが必要です。',
+      TOO_MANY: 'このワークで記録できる回数の上限に達しました。',
+      BUSY: '混み合っています。少し待ってから、もう一度押してください。',
+      NOT_CONFIGURED: 'アプリの準備がまだ終わっていません。講師にお知らせください。',
+      TIMEOUT: '通信に時間がかかっています。電波のよい場所で、もう一度押してください。'
+    };
+    function errorMessage(err) {
+      const msg = String((err && err.message) || err || '');
+      const key = Object.keys(ERROR_MESSAGES).find(k => msg.indexOf(k) !== -1);
+      return key ? ERROR_MESSAGES[key] : '送れませんでした。電波を確認して、もう一度押してください。';
+    }
+    function gasRun(fn, ...args) {
+      // AIを呼ぶ getMyResult は時間がかかる（最大60秒）
+      const limit = fn === 'getMyResult' ? 70000 : 25000;
+      return new Promise((resolve, reject) => {
+        if (!(window.google && google.script && google.script.run)) { reject(new Error('NO_GAS')); return; }
+        const timer = setTimeout(() => reject(new Error('TIMEOUT')), limit);
+        google.script.run
+          .withSuccessHandler(res => { clearTimeout(timer); resolve(res); })
+          .withFailureHandler(err => { clearTimeout(timer); reject(err); })[fn](...args);
+      });
+    }
+
+    /** プリセット選択肢ボタンを生成 */
+    function renderPresets() {
+      const buildButtons = (container, items, sourceType) => {
+        container.innerHTML = '';
+        items.forEach((text) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-item w-full text-left px-4 py-3 rounded-2xl border border-stone-300/80 bg-white/85 hover:bg-amber-50/90 hover:border-amber-400 text-xs sm:text-sm text-stone-700 font-medium transition-all flex items-center justify-between gap-2';
+          btn.dataset.value = text;
+          btn.dataset.source = sourceType;
+          btn.innerHTML = `
+            <span>${escapeHtml(text)}</span>
+            <span class="check-dot w-4 h-4 rounded-full border border-stone-300 shrink-0 flex items-center justify-center text-[10px] text-white transition"></span>
+          `;
+          btn.addEventListener('click', () => selectPreset(btn, text));
+          container.appendChild(btn);
+        });
+      };
+      buildButtons(el.presetKeywordList, PRESETS.keyword, 'keyword');
+      buildButtons(el.presetStrengthList, PRESETS.strength, 'strength');
+      // 例が用意されていないタブは出さない（どちらも無ければ「自分で書く」だけ）
+      let shown = 1;
+      el.tabBtns.forEach((b) => {
+        if (b.dataset.tab === 'custom') return;
+        const has = PRESETS[b.dataset.tab].length > 0;
+        b.classList.toggle('hidden', !has);
+        if (has) shown += 1;
+      });
+      el.tabRow.classList.toggle('hidden', shown === 1);
+      el.tabRow.classList.toggle('grid-cols-3', shown === 3);
+      el.tabRow.classList.toggle('grid-cols-2', shown === 2);
+    }
+
+    function selectPreset(clickedBtn, text) {
+      state.selectedPreset = text;
+      saveState();
+      el.startError.classList.add('hidden');
+      document.querySelectorAll('.preset-item').forEach((btn) => {
+        const isSelected = btn === clickedBtn;
+        btn.classList.toggle('border-amber-500', isSelected);
+        btn.classList.toggle('bg-amber-50', isSelected);
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-amber-400/50', isSelected);
+        const dot = btn.querySelector('.check-dot');
+        dot.classList.toggle('bg-amber-500', isSelected);
+        dot.classList.toggle('border-amber-500', isSelected);
+        dot.textContent = isSelected ? '✓' : '';
+      });
+    }
+
+    /** 深い地層でほのかに光る鉱脈パーティクルを生成 */
+    function createParticles() {
+      const container = el.particles;
+      container.innerHTML = '';
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        const size = 2 + Math.random() * 4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.background = i % 3 === 0 ? '#6ee7b7' : '#fcd34d';
+        dot.style.setProperty('--dur', `${4 + Math.random() * 5}s`);
+        dot.style.setProperty('--delay', `${Math.random() * 4}s`);
+        container.appendChild(dot);
+      }
+    }
+
+    // =========================================================================
+    // イベントリスナー登録
+    // =========================================================================
+    function bindEvents() {
+      // 出発点タブ切り替え
+      el.tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          state.activeTab = tab;
+          saveState();
+          el.startError.classList.add('hidden');
+
+          el.tabBtns.forEach((b) => {
+            const active = b.dataset.tab === tab;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-stone-800', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-stone-600', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+
+          Object.entries(el.panels).forEach(([key, panel]) => {
+            panel.classList.toggle('hidden', key !== tab);
+          });
+        });
+      });
+
+      // タイマー切り替え
+      el.timerOpts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timerDuration = Number(btn.dataset.timer);
+          saveState();
+          el.timerOpts.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-stone-800', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-stone-600', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+        });
+      });
+
+      // 探検開始
+      el.btnStartExplore.addEventListener('click', handleStartExplore);
+
+      // 入力時に注意メッセージ非表示
+      el.inputStartCustom.addEventListener('input', () => el.startError.classList.add('hidden'));
+      el.inputLayerAnswer.addEventListener('input', () => el.answerGentleNotice.classList.add('hidden'));
+
+      // 次の階段へ降りる
+      el.btnNextLayer.addEventListener('click', handleNextLayer);
+
+      // ここで止める
+      el.btnStopHere.addEventListener('click', handleStopHere);
+
+      // 履歴ドロワー開閉
+      el.btnToggleHistory.addEventListener('click', () => {
+        const isHidden = el.historyDrawer.classList.toggle('hidden');
+        el.btnToggleHistory.textContent = isHidden ? 'これまでの階段を見る' : '履歴を閉じる';
+      });
+
+      // ヒント開閉
+      el.btnToggleHint.addEventListener('click', () => {
+        el.hintBox.classList.toggle('hidden');
+      });
+
+      // スタート画面に戻る
+      el.btnAbortToStart.addEventListener('click', resetToStart);
+      el.btnRestart.addEventListener('click', resetToStart);
+
+      // コピーボタン
+      el.btnCopyResult.addEventListener('click', handleCopyResult);
+
+      // GAS本番で追加
+      el.inputConsent.addEventListener('change', () => { state.consent = el.inputConsent.checked; el.startError.classList.add('hidden'); saveState(); });
+      el.inputLayerAnswer.addEventListener('input', () => { state.draft = el.inputLayerAnswer.value; saveState(); });
+      el.inputSeedStatement.addEventListener('input', () => { state.seedText = el.inputSeedStatement.value; saveState(); });
+      el.btnRetrySubmit.addEventListener('click', generateAIInsights);
+      el.btnReload.addEventListener('click', () => location.reload());
+    }
+
+    // =========================================================================
+    // 背景・テーマ制御
+    // =========================================================================
+    function setBackground(key) {
+      Object.entries(el.bgLayers).forEach(([k, node]) => {
+        node.style.opacity = String(k) === String(key) ? '1' : '0';
+      });
+
+      // 地層ラインを深度に合わせて少しスクロールさせる演出
+      const shiftMap = { surface: 0, 1: -24, 2: -56, 3: -92, 4: -132, 5: -176, result: -200 };
+      el.strataLines.style.transform = `translateY(${shiftMap[key] || 0}px)`;
+
+      // 深い層（3〜5・結果画面）では鉱脈のきらめきを表示
+      const showParticles = key === 3 || key === 4 || key === 5 || key === 'result';
+      el.particles.style.opacity = showParticles ? '1' : '0';
+    }
+
+    // =========================================================================
+    // 画面遷移：スタート → 探検
+    // =========================================================================
+    function handleStartExplore() {
+      let chosen = '';
+      if (state.activeTab === 'custom') {
+        chosen = el.inputStartCustom.value.trim();
+        state.startingSource = '自分で書いた言葉';
+      } else {
+        chosen = state.selectedPreset;
+        state.startingSource = state.activeTab === 'keyword' ? 'キーワードゲームから' : '強みカードから';
+      }
+
+      if (!chosen) {
+        el.startError.textContent = '出発点の言葉を1つ入力するか、候補から選んでください。';
+        el.startError.classList.remove('hidden');
+        return;
+      }
+      if (!el.inputConsent.checked) {
+        el.startError.textContent = 'はじめる前に、同意のチェックを入れてください。';
+        el.startError.classList.remove('hidden');
+        return;
+      }
+
+      state.startingPoint = chosen.slice(0, 80);
+      state.originSource = state.activeTab;
+      state.consent = true;
+      state.runId = newRandomId();
+      state.startedAt = Date.now();
+      state.screen = 'explore';
+      state.draft = '';
+      state.submitted = false;
+      state.aiResult = null;
+      state.aiLater = false;
+      state.seedText = '';
+      saveState();
+      state.currentLayerIndex = 0;
+      state.answers = [];
+      state.stuckLayer = null;
+      state.stuckDraft = '';
+
+      // 画面切り替え（下降演出付きで第1層へ）
+      playDescendTransition(1, () => {
+        el.screenStart.classList.add('hidden');
+        el.screenResult.classList.add('hidden');
+        el.screenExplore.classList.remove('hidden');
+        renderCurrentLayer(true);
+      });
+    }
+
+    // =========================================================================
+    // 階段を降りるトランジション演出
+    // =========================================================================
+    function playDescendTransition(targetLevel, onMidpoint) {
+      const layer = LAYERS[targetLevel - 1];
+      el.overlayDepthLabel.textContent = `地下 ${layer.depth}m へ降りています…`;
+      el.overlayLayerSub.textContent = `第${layer.level}層：${layer.name}`;
+
+      // ランタンアニメーションをリスタート
+      el.overlayLantern.classList.remove('animate-step-drop');
+      void el.overlayLantern.offsetWidth;
+      el.overlayLantern.classList.add('animate-step-drop');
+
+      el.descendOverlay.classList.remove('hidden');
+      el.descendOverlay.classList.add('flex');
+
+      // 背景色を先に切り替えて潜っていく感覚を演出
+      setBackground(targetLevel);
+
+      setTimeout(() => {
+        if (typeof onMidpoint === 'function') onMidpoint();
+      }, 320);
+
+      setTimeout(() => {
+        el.descendOverlay.classList.add('hidden');
+        el.descendOverlay.classList.remove('flex');
+      }, 680);
+    }
+
+    // =========================================================================
+    // 探検画面の描画
+    // =========================================================================
+    function renderCurrentLayer(animateEnter = false) {
+      const layer = LAYERS[state.currentLayerIndex];
+      const isDark = layer.darkTheme;
+
+      // 全体の文字色調整
+      document.body.style.color = isDark ? '#f8fafc' : '#3b2f26';
+
+      // 深度・ラベル更新
+      el.exploreDepthText.textContent = `地下 ${layer.depth}m`;
+      el.exploreLayerBadge.textContent = `第${layer.level}層 / 5`;
+      el.exploreStrataName.textContent = layer.name;
+
+      // 5段のミニ階段インジケーターを描画
+      renderMiniStairs(layer.level);
+
+      // カードのテーマスタイル（第1層は明るい地表、第2層以降は深い地層）
+      if (isDark) {
+        el.prevStepBox.className = 'rounded-2xl p-4 bg-white/10 border border-white/15 text-slate-100';
+        el.currentLayerCard.className = 'glass-dark rounded-3xl p-5 sm:p-6 space-y-4 text-slate-100';
+        el.questionKicker.className = 'text-amber-300';
+        el.inputLayerAnswer.className = 'w-full rounded-2xl bg-slate-900/60 border border-white/20 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-slate-400 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition resize-none';
+        el.btnToggleHint.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-white/10 text-amber-200 hover:bg-white/15 transition';
+        el.hintBox.className = 'hidden mt-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-1 bg-amber-400/10 border border-amber-300/25 text-amber-100';
+        el.btnStopHere.className = 'w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-medium text-slate-200 bg-white/10 hover:bg-white/15 border border-white/15 transition flex items-center justify-center gap-1.5';
+      } else {
+        el.prevStepBox.className = 'rounded-2xl p-4 bg-white/60 border border-amber-900/15 text-stone-800';
+        el.currentLayerCard.className = 'glass-light rounded-3xl p-5 sm:p-6 space-y-4 text-stone-800';
+        el.questionKicker.className = 'text-amber-700';
+        el.inputLayerAnswer.className = 'w-full rounded-2xl bg-white/95 border border-stone-300/90 px-4 py-3.5 text-sm sm:text-base text-stone-800 placeholder:text-stone-400 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/60 transition resize-none';
+        el.btnToggleHint.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-amber-900/10 text-amber-900 hover:bg-amber-900/15 transition';
+        el.hintBox.className = 'hidden mt-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-1 bg-amber-100/80 border border-amber-300/60 text-stone-700';
+        el.btnStopHere.className = 'w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-medium text-stone-700 bg-stone-200/70 hover:bg-stone-300/70 border border-stone-300/60 transition flex items-center justify-center gap-1.5';
+      }
+
+      // ひとつ上の段の言葉
+      if (state.answers.length === 0) {
+        el.prevStepLabel.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span> 出発点の言葉（${escapeHtml(state.startingSource)}）`;
+        el.prevStepText.textContent = state.startingPoint;
+        el.btnToggleHistory.classList.add('hidden');
+      } else {
+        const last = state.answers[state.answers.length - 1];
+        el.prevStepLabel.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span> ひとつ上の段（第${last.level}層）の言葉`;
+        el.prevStepText.textContent = last.text;
+        el.btnToggleHistory.classList.remove('hidden');
+        el.btnToggleHistory.textContent = 'これまでの階段を見る';
+        renderHistoryDrawer();
+      }
+      el.historyDrawer.classList.add('hidden');
+
+      // 問いかけ・ヒント・ボタン文言
+      el.questionKicker.textContent = layer.kicker;
+      el.questionText.textContent = layer.question;
+      el.inputLayerAnswer.value = '';
+      el.inputLayerAnswer.placeholder = layer.placeholder;
+      el.answerGentleNotice.classList.add('hidden');
+      el.timeoutBanner.classList.add('hidden');
+
+      el.hintBox.innerHTML = layer.hints.map((h) => `<p>・${escapeHtml(h)}</p>`).join('');
+
+      el.btnNextLabel.textContent =
+        layer.level === 5 ? '発掘を完了してマップを見る' : `この答えで第${layer.level + 1}層へ降りる`;
+
+      // カード登場アニメーション
+      if (animateEnter) {
+        el.exploreCardWrapper.classList.remove('card-enter');
+        void el.exploreCardWrapper.offsetWidth;
+        el.exploreCardWrapper.classList.add('card-enter');
+      }
+
+      // タイマー開始
+      startLayerTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /** 5段のミニ階段インジケーター（左上が浅く、右下へ降りていく形） */
+    function renderMiniStairs(currentLevel) {
+      el.miniStairs.innerHTML = '';
+      const heights = ['h-8', 'h-6', 'h-5', 'h-3.5', 'h-2'];
+      for (let i = 1; i <= 5; i++) {
+        const stepWrap = document.createElement('div');
+        stepWrap.className = 'flex flex-col items-center justify-end h-full';
+
+        // 現在位置の上に小さな光る点（ランタン）
+        if (i === currentLevel) {
+          const dot = document.createElement('span');
+          dot.className = 'w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] mb-1 animate-pulse';
+          stepWrap.appendChild(dot);
+        }
+
+        const bar = document.createElement('div');
+        const passed = i < currentLevel;
+        const active = i === currentLevel;
+        bar.className = `w-3.5 rounded-t-sm transition-all duration-500 ${heights[i - 1]} ${
+          active
+            ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]'
+            : passed
+            ? 'bg-emerald-300/70'
+            : 'bg-white/25'
+        }`;
+        stepWrap.appendChild(bar);
+        el.miniStairs.appendChild(stepWrap);
+      }
+    }
+
+    /** 折りたたみ履歴の描画 */
+    function renderHistoryDrawer() {
+      const items = [
+        `<div class="flex gap-2"><span class="opacity-65 shrink-0">出発点:</span><span>${escapeHtml(state.startingPoint)}</span></div>`,
+        ...state.answers.map(
+          (a) => `<div class="flex gap-2"><span class="opacity-65 shrink-0">第${a.level}層:</span><span>${escapeHtml(a.text)}</span></div>`
+        )
+      ];
+      el.historyDrawer.innerHTML = items.join('');
+    }
+
+    // =========================================================================
+    // やさしいカウントダウンタイマー（赤く点滅させない・入力を消さない）
+    // =========================================================================
+    function stopLayerTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startLayerTimer() {
+      stopLayerTimer();
+      if (state.timerDuration === 0) {
+        el.timerContainer.classList.add('hidden');
+        return;
+      }
+
+      el.timerContainer.classList.remove('hidden');
+      state.remainingSeconds = state.timerDuration;
+      el.timerSeconds.textContent = state.remainingSeconds;
+      el.timerStatusText.textContent = '焦らず、いま浮かんだ言葉で大丈夫';
+      el.timerBar.style.width = '100%';
+
+      state.timerId = setInterval(() => {
+        state.remainingSeconds -= 1;
+        if (state.remainingSeconds <= 0) {
+          state.remainingSeconds = 0;
+          el.timerSeconds.textContent = '0';
+          el.timerBar.style.width = '0%';
+          el.timerStatusText.textContent = '目安の時間になりました（このまま書き続けてもOK）';
+          el.timeoutBanner.classList.remove('hidden');
+          stopLayerTimer();
+          return;
+        }
+        el.timerSeconds.textContent = state.remainingSeconds;
+        const pct = (state.remainingSeconds / state.timerDuration) * 100;
+        el.timerBar.style.width = `${pct}%`;
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 次の層へ進む / ここで止める
+    // =========================================================================
+    function handleNextLayer() {
+      const text = el.inputLayerAnswer.value.trim();
+      if (!text) {
+        el.answerGentleNotice.classList.remove('hidden');
+        el.inputLayerAnswer.focus();
+        return;
+      }
+
+      stopLayerTimer();
+      const layer = LAYERS[state.currentLayerIndex];
+      state.answers.push({
+        level: layer.level,
+        depth: layer.depth,
+        name: layer.name,
+        text
+      });
+
+      state.draft = '';
+      if (state.currentLayerIndex < LAYERS.length - 1) {
+        state.currentLayerIndex += 1;
+        saveState();
+        const nextLevel = LAYERS[state.currentLayerIndex].level;
+        playDescendTransition(nextLevel, () => {
+          renderCurrentLayer(true);
+        });
+      } else {
+        // 第5層完了 → 結果画面へ
+        showResultScreen();
+      }
+    }
+
+    function handleStopHere() {
+      stopLayerTimer();
+      const layer = LAYERS[state.currentLayerIndex];
+      state.stuckLayer = layer.level;
+      state.stuckDraft = el.inputLayerAnswer.value.trim();
+      state.draft = '';
+      showResultScreen();
+    }
+
+    // =========================================================================
+    // 結果画面：なぜの階段マップ ＆ AI仮説生成
+    // =========================================================================
+    function showResultScreen() {
+      state.screen = 'result';
+      if (!state.seedText) state.seedText = buildSeedFrame();
+      saveState();
+      setBackground('result');
+      document.body.style.color = '#f8fafc';
+
+      showScreen('result');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const reachedCount = state.answers.length;
+      const reachedDepth = reachedCount > 0 ? state.answers[reachedCount - 1].depth : 0;
+
+      // ヘッダー文言（詰まった層もポジティブに扱う）
+      if (state.stuckLayer === null && reachedCount === 5) {
+        el.resultBadgeText.textContent = '第5層（最深層）まで到達';
+        el.resultDepthPill.textContent = '到達：地下 50m';
+        el.resultSummarySubtitle.textContent =
+          '5つの階段を降りきりました。表層の理由から最深層まで、自分がたどった道筋を外から眺めてみよう。';
+      } else if (reachedCount === 0) {
+        el.resultBadgeText.textContent = `第${state.stuckLayer}層に「言葉の種」を発見`;
+        el.resultDepthPill.textContent = '地表・第1層の入口';
+        el.resultSummarySubtitle.textContent =
+          '言葉にする手前で立ち止まれたことも大切な気づき。まだ言葉になっていない大事なものがある場所を記録しました。';
+      } else {
+        el.resultBadgeText.textContent = `第${reachedCount}層まで探検・第${state.stuckLayer}層に「言葉の種」を発見`;
+        el.resultDepthPill.textContent = `到達：地下 ${reachedDepth}m`;
+        el.resultSummarySubtitle.textContent =
+          '途中で止まった場所は、失敗ではなく「まだ言葉になっていない大事なものがある場所」です。';
+      }
+
+      renderStaircaseMap();
+      generateAIInsights();
+    }
+
+    /** 縦の階段マップを段差レイアウトで描画 */
+    function renderStaircaseMap() {
+      const container = el.staircaseMapContainer;
+      container.innerHTML = '';
+
+      // スマホでもはみ出さない段階的なインデントクラス
+      const indents = [
+        'ml-0',
+        'ml-2 sm:ml-4',
+        'ml-4 sm:ml-8',
+        'ml-6 sm:ml-12',
+        'ml-8 sm:ml-16',
+        'ml-10 sm:ml-20'
+      ];
+
+      // 0段目：出発点
+      const startNode = document.createElement('div');
+      startNode.className = `stair-reveal relative rounded-2xl p-4 bg-white/10 border border-white/20 ${indents[0]}`;
+      startNode.style.animationDelay = '0.05s';
+      startNode.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-300/20 text-amber-200">
+            地表・出発点
+          </span>
+          <span class="text-[11px] text-slate-400">0m</span>
+        </div>
+        <p class="font-rounded text-sm sm:text-base font-medium text-white leading-relaxed">${escapeHtml(state.startingPoint)}</p>
+      `;
+      container.appendChild(startNode);
+
+      // 降りた各層のステップ
+      state.answers.forEach((ans, idx) => {
+        const layerMeta = LAYERS[ans.level - 1];
+        const indentClass = indents[Math.min(idx + 1, indents.length - 1)];
+
+        // 段差をつなぐ小さな矢印コネクタ
+        const connector = document.createElement('div');
+        connector.className = `flex items-center gap-1.5 text-[11px] text-amber-300/75 pl-3 ${indents[idx]}`;
+        connector.innerHTML = `<span>↳</span><span>なぜ？</span>`;
+        container.appendChild(connector);
+
+        const step = document.createElement('div');
+        step.className = `stair-reveal relative rounded-2xl p-4 border ${layerMeta.mapAccent} ${indentClass}`;
+        step.style.animationDelay = `${0.14 * (idx + 1)}s`;
+        step.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-bold tracking-wide">
+              第${ans.level}層｜${escapeHtml(ans.name)}
+            </span>
+            <span class="text-[11px] opacity-75">地下 ${ans.depth}m</span>
+          </div>
+          <p class="font-rounded text-sm sm:text-base text-white leading-relaxed">${escapeHtml(ans.text)}</p>
+        `;
+        container.appendChild(step);
+      });
+
+      // 途中で止まった場合：特別な光る点線マーカーを表示
+      if (state.stuckLayer !== null) {
+        const stuckIdx = state.answers.length + 1;
+        const indentClass = indents[Math.min(stuckIdx, indents.length - 1)];
+        const prevIndent = indents[Math.min(state.answers.length, indents.length - 1)];
+
+        const connector = document.createElement('div');
+        connector.className = `flex items-center gap-1.5 text-[11px] text-emerald-300/80 pl-3 ${prevIndent}`;
+        connector.innerHTML = `<span>↳</span><span>ここで立ち止まった</span>`;
+        container.appendChild(connector);
+
+        const stuckStep = document.createElement('div');
+        stuckStep.className = `stair-reveal rounded-2xl p-4 border-2 border-dashed border-amber-300/60 bg-amber-400/10 ${indentClass}`;
+        stuckStep.style.animationDelay = `${0.14 * stuckIdx}s`;
+
+        const draftHtml = state.stuckDraft
+          ? `<p class="mt-2 text-xs text-amber-100/85 bg-black/20 rounded-xl px-3 py-2">書きかけのメモ：「${escapeHtml(state.stuckDraft)}」</p>`
+          : '';
+
+        stuckStep.innerHTML = `
+          <div class="flex items-center gap-1.5 text-amber-200 font-rounded font-bold text-xs sm:text-sm">
+            <span class="animate-pulse">✦</span>
+            <span>まだ言葉になっていない大事なものがある場所（第${state.stuckLayer}層）</span>
+          </div>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            ここで手が止まったのは、自分でもまだ気づいていない本音や価値観が眠っているサインかもしれません。少し時間を置いてまた覗いてみるのもおすすめです。
+          </p>
+          ${draftHtml}
+        `;
+        container.appendChild(stuckStep);
+      }
+    }
+
+    // =========================================================================
+    // Gemini API 呼び出し（最深層キーワード仮説 & 志望理由の種文）
+    // =========================================================================
+    // GAS本番：AIはサーバー（Code.js の getMyResult）が呼ぶ。キーは画面に置かない。
+    // 点検を通った結果だけを出す。出せないとき（要確認・エラー・混雑）は、本人の言葉だけで見せる。
+    let aiTries = 0;
+    let aiTimer = null;
+    let aiBusy = false;
+
+    function showAiPanel(name) {
+      ['aiLoading', 'aiResultContent', 'aiLater', 'aiError'].forEach((k) => el[k].classList.toggle('hidden', k !== name));
+    }
+
+    async function generateAIInsights() {
+      clearTimeout(aiTimer);
+      aiTries = 0;
+      el.inputSeedStatement.value = state.seedText;
+      if (state.aiResult) { applyAIInsights(state.aiResult); return; }
+      if (state.aiLater) { showLaterInsights(); return; }
+      if (!state.submitted) {
+        showAiPanel('aiLoading');
+        el.aiLoadingText.textContent = '探検の記録を保存しています…';
+        try {
+          await gasRun('submitRun', buildPayload());
+          state.submitted = true;
+          saveState();
+        } catch (err) {
+          el.aiErrorText.textContent = errorMessage(err);
+          showAiPanel('aiError');
+          return;
+        }
+      }
+      fetchAiResult();
+    }
+
+    function buildPayload() {
+      return {
+        eventId: EVENT_ID,
+        clientId: state.clientId,
+        runId: state.runId,
+        consent: state.consent === true,
+        originSource: state.originSource,
+        originText: state.startingPoint,
+        answers: state.answers.map((a) => a.text),
+        stuckLayer: state.stuckLayer,
+        stuckDraft: state.stuckDraft,
+        timerSec: state.timerDuration,
+        durationSec: state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null
+      };
+    }
+
+    async function fetchAiResult() {
+      if (aiBusy) return;
+      aiBusy = true;
+      showAiPanel('aiLoading');
+      el.aiLoadingText.textContent = aiTries > 0
+        ? '順番待ちです。もう少しで、あなたのヒントを作り始めます…'
+        : '発掘した言葉を分析しています…（30秒ほどかかります）';
+      try {
+        const res = await gasRun('getMyResult', EVENT_ID, state.clientId, state.runId);
+        if (res && res.state === 'done' && res.result) {
+          state.aiResult = res.result;
+          saveState();
+          applyAIInsights(res.result);
+        } else if (res && res.state === 'wait' && ++aiTries < AI_MAX_TRIES) {
+          aiTimer = setTimeout(fetchAiResult, AI_POLL_MS);
+        } else {
+          state.aiLater = true;
+          saveState();
+          showLaterInsights();
+        }
+      } catch (err) {
+        // 通信の失敗は数回まで待ってやり直す（サーバーで作り終えていれば、次で受け取れる）
+        if (++aiTries < AI_MAX_TRIES) aiTimer = setTimeout(fetchAiResult, AI_POLL_MS);
+        else showLaterInsights();
+      } finally {
+        aiBusy = false;
+      }
+    }
+
+    /** いちばん深い言葉（第5層、止まった層の書きかけ、出発点の順） */
+    function deepestWords() {
+      if (state.answers.length > 0) return state.answers[state.answers.length - 1].text;
+      return state.stuckDraft || state.startingPoint;
+    }
+
+    function showLaterInsights() {
+      const w = deepestWords();
+      el.aiLaterKeywords.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-100 font-rounded font-bold text-sm">
+          <span class="text-amber-300 text-xs">✦</span>${escapeHtml(w.length > 40 ? w.slice(0, 40) + '…' : w)}
+        </span>`;
+      showAiPanel('aiLater');
+    }
+
+    function applyAIInsights({ keywords, comment }) {
+      el.aiKeywordsList.innerHTML = (keywords || [])
+        .map(
+          (kw) => `
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400/20 to-emerald-400/20 border border-amber-300/45 text-amber-100 font-rounded font-bold text-sm">
+            <span class="text-amber-300 text-xs">✦</span>
+            ${escapeHtml(kw)}
+          </span>`
+        )
+        .join('');
+      el.aiHypothesisComment.textContent = comment || '';
+      showAiPanel('aiResultContent');
+    }
+
+    /** 持ち帰る言葉の枠：本人が書いた言葉をそのまま並べ、最後は空欄にする（AIは書かない） */
+    function buildSeedFrame() {
+      const trim = (t) => String(t || '').trim().replace(/[。．.！!]+$/, '');
+      // 書きかけのメモ（止まった層）は「思い」として扱わない。降りきれた層の言葉だけを使う
+      const deepest = state.answers.length ? state.answers[state.answers.length - 1].text : '';
+      const lines = [`私は「${trim(state.startingPoint)}」が気になっている。`];
+      lines.push(deepest
+        ? `その奥には「${trim(deepest)}」という思いがある。`
+        : 'その奥には、まだ言葉になっていない大事な思いがありそうだ。');
+      lines.push(`だから大学では、${BLANK}を学んでみたい。`);
+      return lines.join('\n');
+    }
+
+    // =========================================================================
+    // テキストコピー機能（iFrame環境でも確実に動く execCommand 併用）
+    // =========================================================================
+    function handleCopyResult() {
+      const seedText = el.inputSeedStatement.value.trim();
+      if (!seedText || seedText.indexOf(BLANK) !== -1) {
+        showToast('「' + BLANK + '」を、自分の言葉で埋めてみよう');
+        el.inputSeedStatement.focus();
+        return;
+      }
+      state.seedText = seedText;
+      saveState();
+      // 埋めた種を記録に残す（失敗してもコピーは続ける）
+      if (state.submitted) gasRun('saveSeed', EVENT_ID, state.clientId, state.runId, seedText).catch(() => {});
+      const lines = [
+        '【5 Whys ラリー｜なぜの階段マップ】',
+        `出発点：${state.startingPoint}`,
+        ...state.answers.map((a) => `第${a.level}層（${a.name}）：${a.text}`),
+      ];
+
+      if (state.stuckLayer !== null) {
+        lines.push(`✦ 第${state.stuckLayer}層：まだ言葉になっていない大事なものがある場所`);
+      }
+
+      if (state.aiResult && state.aiResult.keywords && state.aiResult.keywords.length > 0) {
+        lines.push('', '【最深層のキーワード（AIの仮説）】', state.aiResult.keywords.map((k) => `#${k}`).join(' '));
+      }
+
+      lines.push('', '【あなたの言葉でつくった種】', seedText);
+
+      const fullText = lines.join('\n');
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = fullText;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast('マップと種をコピーしました。メモ帳などに貼って持ち帰ろう');
+      } catch (_e) {
+        showToast('コピーできませんでした。テキストを選択してコピーしてください');
+      }
+    }
+
+    function showToast(message) {
+      el.toastMessage.textContent = message;
+      el.toast.classList.add('toast-visible');
+      setTimeout(() => {
+        el.toast.classList.remove('toast-visible');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // スタート画面へのリセット
+    // =========================================================================
+    function resetToStart() {
+      stopLayerTimer();
+      clearTimeout(aiTimer);
+      state.currentLayerIndex = 0;
+      state.answers = [];
+      state.stuckLayer = null;
+      state.stuckDraft = '';
+      state.screen = 'start';
+      state.runId = '';
+      state.draft = '';
+      state.submitted = false;
+      state.aiResult = null;
+      state.aiLater = false;
+      state.seedText = '';
+      saveState();
+
+      setBackground('surface');
+      document.body.style.color = '#3b2f26';
+
+      showScreen('start');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // HTMLエスケープ用ヘルパー
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 起動
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

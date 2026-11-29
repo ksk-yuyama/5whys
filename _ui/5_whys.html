@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Whys ラリー — 価値観を発掘する探検 —</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: 温かみと読みやすさのある丸ゴシック＆サンセリフ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            rounded: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            lantern: {
+              100: '#fef3c7',
+              300: '#fcd34d',
+              400: '#f59e0b',
+              500: '#d97706',
+            },
+            mineral: {
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ベース＆地層テーマの背景トランジション
+       ========================================================================== */
+    :root {
+      --bg-top: #f7f1e3;
+      --bg-bottom: #e8dac3;
+      --text-main: #3b2f26;
+      --text-sub: #6b5a4d;
+    }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: color 0.8s ease;
+    }
+
+    /* 背景グラデーションレイヤー（滑らかな色変化のために擬似要素的に独立管理） */
+    .strata-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* 各地層のカラーパレット */
+    .bg-surface {
+      background: linear-gradient(170deg, #faf5eb 0%, #f1e4cf 55%, #e5d1b5 100%);
+    }
+    .bg-layer-1 {
+      background: linear-gradient(170deg, #f3e4cd 0%, #e5c8a4 55%, #d6ac83 100%);
+    }
+    .bg-layer-2 {
+      background: linear-gradient(170deg, #d89f78 0%, #b77452 55%, #8f533f 100%);
+    }
+    .bg-layer-3 {
+      background: linear-gradient(170deg, #6b525c 0%, #483d54 55%, #312e4a 100%);
+    }
+    .bg-layer-4 {
+      background: linear-gradient(170deg, #2d334f 0%, #1e253e 55%, #151b30 100%);
+    }
+    .bg-layer-5 {
+      background: radial-gradient(circle at 80% 15%, rgba(245, 198, 92, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 85%, rgba(52, 211, 153, 0.14) 0%, transparent 50%),
+                  linear-gradient(170deg, #121b2d 0%, #0e1a27 55%, #0a141f 100%);
+    }
+    .bg-result {
+      background: radial-gradient(circle at 85% 10%, rgba(251, 191, 36, 0.14) 0%, transparent 40%),
+                  radial-gradient(circle at 15% 70%, rgba(52, 211, 153, 0.10) 0%, transparent 45%),
+                  linear-gradient(175deg, #171f33 0%, #111827 55%, #0d1522 100%);
+    }
+
+    /* 地層テクスチャ（微細な横縞） */
+    .strata-lines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 44px,
+        rgba(255, 255, 255, 0.35) 45px,
+        transparent 48px
+      );
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       ランタン＆パーティクル演出
+       ========================================================================== */
+    @keyframes lanternGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.65)); transform: translateY(0px); }
+      50% { filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.95)); transform: translateY(-2px); }
+    }
+    .animate-lantern {
+      animation: lanternGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.25; }
+      50% { transform: translateY(-14px) scale(1.25); opacity: 0.75; }
+    }
+    .sparkle-dot {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatSparkle var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* ==========================================================================
+       階段を降りるトランジションアニメーション
+       ========================================================================== */
+    @keyframes descendOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-34px) scale(0.97); }
+    }
+    @keyframes descendIn {
+      0% { opacity: 0; transform: translateY(42px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-exit {
+      animation: descendOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .card-enter {
+      animation: descendIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 下降オーバーレイの階段ステップ */
+    @keyframes stepDrop {
+      0% { transform: translate(-18px, -18px); opacity: 0.4; }
+      45% { transform: translate(0px, 0px); opacity: 1; }
+      100% { transform: translate(18px, 18px); opacity: 0.95; }
+    }
+    .animate-step-drop {
+      animation: stepDrop 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
+
+    /* 結果画面の階段ステップの順次登場 */
+    @keyframes stairReveal {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .stair-reveal {
+      opacity: 0;
+      animation: stairReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ガラス風カード（明るい地層用 / 暗い地層用） */
+    .glass-light {
+      background: rgba(255, 252, 246, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(180, 148, 114, 0.28);
+      box-shadow: 0 12px 32px -10px rgba(74, 52, 33, 0.12);
+    }
+    .glass-dark {
+      background: rgba(25, 33, 54, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.42);
+    }
+
+    /* スクロールバー控えめ化 */
+    textarea::-webkit-scrollbar { width: 6px; }
+    textarea::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+
+    /* トースト通知 */
+    .toast-visible {
+      opacity: 1 !important;
+      transform: translate(-50%, 0) !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300/40">
+
+  <!-- 背景グラデーション層（クロスフェード用） -->
+  <div id="bg-surface" class="strata-bg bg-surface opacity-100"></div>
+  <div id="bg-layer-1" class="strata-bg bg-layer-1 opacity-0"></div>
+  <div id="bg-layer-2" class="strata-bg bg-layer-2 opacity-0"></div>
+  <div id="bg-layer-3" class="strata-bg bg-layer-3 opacity-0"></div>
+  <div id="bg-layer-4" class="strata-bg bg-layer-4 opacity-0"></div>
+  <div id="bg-layer-5" class="strata-bg bg-layer-5 opacity-0"></div>
+  <div id="bg-result" class="strata-bg bg-result opacity-0"></div>
+
+  <!-- 地層の横縞ライン -->
+  <div id="strata-lines" class="strata-lines"></div>
+
+  <!-- 深い層でほのかに光る鉱脈パーティクル -->
+  <div id="particles-container" class="opacity-0 transition-opacity duration-1000 pointer-events-none"></div>
+
+  <!-- 階段を降りるトランジション演出オーバーレイ -->
+  <div id="descend-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/45 backdrop-blur-sm px-4">
+    <div class="flex flex-col items-center text-center text-amber-50">
+      <div class="relative w-28 h-24 mb-3 flex items-center justify-center">
+        <!-- 階段のシルエット -->
+        <svg viewBox="0 0 120 96" class="w-28 h-24 text-amber-200/35" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 24 H42 V48 H72 V72 H108" />
+        </svg>
+        <!-- ランタンが一段降りるアニメーション -->
+        <div id="overlay-lantern" class="absolute inset-0 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-full bg-amber-400/25 flex items-center justify-center animate-lantern">
+            <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a1 1 0 0 1 1 1v1.07A5.002 5.002 0 0 1 17 9v5a3 3 0 0 1-2 2.83V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.17A3 3 0 0 1 7 14V9a5.002 5.002 0 0 1 4-4.93V3a1 1 0 0 1 1-1zm0 4a3 3 0 0 0-3 3v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V9a3 3 0 0 0-3-3z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p id="overlay-depth-label" class="font-rounded text-lg font-bold tracking-wider text-amber-200">地下 20m へ降りています…</p>
+      <p id="overlay-layer-sub" class="text-xs text-amber-100/80 mt-1">第2層：きっかけ・感情の地層</p>
+    </div>
+  </div>
+
+  <!-- メイン中央カラムコンテナ（スマホ縦画面基準でPCでも美しい幅） -->
+  <main class="relative z-10 w-full max-w-lg mx-auto px-4 py-6 sm:py-10 min-h-[100dvh] flex flex-col justify-between">
+
+    <!-- ========================================================================
+         1. スタート画面（出発点を選ぶ）
+         ======================================================================== -->
+    <section id="screen-start" class="w-full my-auto space-y-6 transition-opacity duration-500">
+      <!-- ヘッダービジュアル -->
+      <div class="text-center space-y-3 pt-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/10 border border-amber-900/15 text-amber-900 text-xs font-medium tracking-wide">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          自己分析探検ゲーム
+        </div>
+
+        <div class="flex justify-center">
+          <!-- ランタンと階段のオリジナルSVGエンブレム -->
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200/80 border border-amber-300/70 shadow-sm flex items-center justify-center">
+            <svg class="w-9 h-9 text-amber-700 animate-lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M12 2v2" />
+              <path d="M7 9a5 5 0 0 1 10 0c0 2.5-1.5 4.2-2.2 5.5-.3.5-.8 1.5-.8 1.5h-4s-.5-1-.8-1.5C8.5 13.2 7 11.5 7 9Z" fill="rgba(251, 191, 36, 0.28)" />
+              <path d="M12 9v3" />
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="font-rounded text-2xl sm:text-3xl font-bold text-stone-800 tracking-tight">
+            5 Whys ラリー
+          </h1>
+          <p class="font-rounded text-sm sm:text-base text-amber-800/90 font-medium mt-1">
+            — 価値観を発掘する探検 —
+          </p>
+        </div>
+
+        <p class="text-sm text-stone-600 leading-relaxed max-w-sm mx-auto">
+          5回「なぜ？」の階段を降りて、自分の核を探しに行こう。<br>
+          途中で言葉に詰まっても大丈夫。そこも大切な発見になります。
+        </p>
+      </div>
+
+      <!-- 出発点選択カード -->
+      <div class="glass-light rounded-3xl p-5 sm:p-6 space-y-5">
+        <div>
+          <label class="block text-xs font-bold text-stone-500 tracking-wider uppercase mb-2.5">
+            Step 1. 探検の出発点を選ぶ
+          </label>
+
+          <!-- 3つのタブ -->
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-stone-200/70" role="tablist">
+            <button type="button" data-tab="custom" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-stone-800 shadow-sm">
+              自分で書く
+            </button>
+            <button type="button" data-tab="keyword" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-600 hover:text-stone-800">
+              キーワードから
+            </button>
+            <button type="button" data-tab="strength" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-600 hover:text-stone-800">
+              強みカードから
+            </button>
+          </div>
+        </div>
+
+        <!-- タブ1: 自分で書く -->
+        <div id="panel-custom" class="tab-panel space-y-2.5">
+          <p class="text-xs text-stone-600">
+            いま気になっている「好きなこと」「やりたいこと」を1つ書いてみよう。
+          </p>
+          <textarea
+            id="input-start-custom"
+            rows="3"
+            placeholder="例：地域の空き家をカフェにしたい／人の相談に乗るのが好き／古い建築を見て歩くのが楽しい"
+            class="w-full rounded-2xl bg-white/90 border border-stone-300/80 px-4 py-3 text-sm sm:text-base text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/60 focus:border-amber-500 transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- タブ2: キーワードゲームから -->
+        <div id="panel-keyword" class="tab-panel hidden space-y-2.5">
+          <p class="text-xs text-stone-600">
+            キーワードゲーム（発散→収束→動詞化）で生まれた文から1つ選ぶ（サンプル）
+          </p>
+          <div class="space-y-2" id="preset-keyword-list">
+            <!-- JSで描画 -->
+          </div>
+        </div>
+
+        <!-- タブ3: 強みカードから -->
+        <div id="panel-strength" class="tab-panel hidden space-y-2.5">
+          <p class="text-xs text-stone-600">
+            強みカードで選んだトップの強みから1つ選ぶ（サンプル）
+          </p>
+          <div class="space-y-2" id="preset-strength-list">
+            <!-- JSで描画 -->
+          </div>
+        </div>
+
+        <!-- タイマー設定 -->
+        <div class="pt-2 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-medium text-stone-600">
+            <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+            </svg>
+            <span>1層あたりの目安時間</span>
+          </div>
+          <div class="inline-flex rounded-xl bg-stone-200/70 p-0.5 text-xs" id="timer-toggle-group">
+            <button type="button" data-timer="60" class="timer-opt px-3 py-1.5 rounded-lg font-bold bg-white text-stone-800 shadow-sm transition">60秒</button>
+            <button type="button" data-timer="45" class="timer-opt px-3 py-1.5 rounded-lg font-medium text-stone-600 hover:text-stone-800 transition">45秒</button>
+            <button type="button" data-timer="0" class="timer-opt px-3 py-1.5 rounded-lg font-medium text-stone-600 hover:text-stone-800 transition">じっくり</button>
+          </div>
+        </div>
+
+        <!-- バリデーションメッセージ（インライン） -->
+        <p id="start-error" class="hidden text-xs text-amber-800 bg-amber-100/90 border border-amber-300/70 rounded-xl px-3.5 py-2.5">
+          出発点の言葉を1つ入力するか、候補から選んでください。
+        </p>
+
+        <!-- 開始ボタン -->
+        <button
+          type="button"
+          id="btn-start-explore"
+          class="w-full py-4 px-6 rounded-2xl font-rounded font-bold text-base text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 active:scale-[0.99] shadow-lg shadow-amber-700/20 transition-all flex items-center justify-center gap-2"
+        >
+          <span>探検をはじめる（第1層へ）</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2. 探検画面（階段を降りる5層ラリー）
+         ======================================================================== -->
+    <section id="screen-explore" class="hidden w-full flex-1 flex flex-col justify-between space-y-5">
+
+      <!-- 上部ヘッダー：深度・5段ミニ階段インジケーター・やさしいタイマー -->
+      <header class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <!-- 現在の深度 -->
+          <div class="flex items-center gap-2.5">
+            <div id="header-lantern-badge" class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/35 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-amber-400 animate-lantern" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a1 1 0 0 1 1 1v1.07A5.002 5.002 0 0 1 17 9v5a3 3 0 0 1-2 2.83V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.17A3 3 0 0 1 7 14V9a5.002 5.002 0 0 1 4-4.93V3a1 1 0 0 1 1-1z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="explore-depth-text" class="font-rounded text-lg font-bold tracking-tight">地下 10m</span>
+                <span id="explore-layer-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-black/10">第1層 / 5</span>
+              </div>
+              <p id="explore-strata-name" class="text-xs opacity-80">表層の理由</p>
+            </div>
+          </div>
+
+          <!-- 5段のミニ階段インジケーター -->
+          <div class="flex items-end gap-1 p-2 rounded-2xl bg-black/10 backdrop-blur-sm" aria-label="現在の階段の位置">
+            <div id="mini-stairs" class="flex items-end gap-1 h-9">
+              <!-- JSで5段を生成（上から下へ降りていく視覚表現） -->
+            </div>
+          </div>
+        </div>
+
+        <!-- やさしいタイマーバー -->
+        <div id="timer-container" class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs opacity-85">
+            <span id="timer-status-text">焦らず、いま浮かんだ言葉で大丈夫</span>
+            <span class="font-rounded font-bold tabular-nums"><span id="timer-seconds">60</span>秒</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/15 overflow-hidden">
+            <div id="timer-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-1000 ease-linear" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- タイムアップ時のやさしい案内バナー（入力文字は消さない） -->
+        <div id="timeout-banner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed bg-amber-100/95 text-amber-950 border border-amber-300 shadow-sm">
+          <p class="font-bold flex items-center gap-1.5">
+            <span>⏳</span> 時間になりました！
+          </p>
+          <p class="mt-0.5 text-amber-900/90">
+            入力途中の言葉はそのまま残っています。この言葉で次の階段へ進むか、ここで一息ついて結果を見るか選べます。
+          </p>
+        </div>
+      </header>
+
+      <!-- メイン探検カード（階層遷移時にアニメーション） -->
+      <div id="explore-card-wrapper" class="space-y-4 my-auto">
+
+        <!-- ひとつ上の段の言葉（＋これまでの履歴折りたたみ） -->
+        <div id="prev-step-box" class="rounded-2xl p-4 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="prev-step-label" class="text-[11px] font-bold tracking-wider uppercase opacity-75 flex items-center gap-1.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              出発点の言葉
+            </span>
+            <button type="button" id="btn-toggle-history" class="hidden text-[11px] underline underline-offset-2 opacity-75 hover:opacity-100 transition">
+              これまでの階段を見る
+            </button>
+          </div>
+          <p id="prev-step-text" class="font-rounded text-sm sm:text-base font-medium leading-relaxed"></p>
+
+          <!-- 折りたたみ全履歴 -->
+          <div id="history-drawer" class="hidden mt-3 pt-3 border-t border-current/15 space-y-2 text-xs">
+            <!-- JSで挿入 -->
+          </div>
+        </div>
+
+        <!-- 現在の層の問いかけ＆入力カード -->
+        <div id="current-layer-card" class="rounded-3xl p-5 sm:p-6 space-y-4 transition-all">
+          <!-- 問いかけ -->
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-amber-600 dark-text-accent">
+              <span>✦</span>
+              <span id="question-kicker">第1層の問い</span>
+            </div>
+            <h2 id="question-text" class="font-rounded text-lg sm:text-xl font-bold leading-snug">
+              まず最初の階段。なぜそれが気になったり、やりたいと思うんだろう？
+            </h2>
+          </div>
+
+          <!-- 回答テキストエリア -->
+          <div class="space-y-2">
+            <textarea
+              id="input-layer-answer"
+              rows="4"
+              placeholder="思いついたことを、そのままの言葉で書いてみてね…"
+              class="w-full rounded-2xl px-4 py-3.5 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition resize-none"
+            ></textarea>
+
+            <!-- 探検のヒント（開閉チップ） -->
+            <div>
+              <button type="button" id="btn-toggle-hint" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+                </svg>
+                <span>探検のヒントをのぞく</span>
+              </button>
+              <div id="hint-box" class="hidden mt-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-1">
+                <!-- JSで層別ヒントを挿入 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 空欄時のやさしいメッセージ -->
+          <p id="answer-gentle-notice" class="hidden text-xs rounded-xl px-3.5 py-2.5 bg-amber-500/15 border border-amber-400/35">
+            まだ言葉が浮かばないときは、下の「ここで止める」から今の深さのままマップを見ることもできます。
+          </p>
+
+          <!-- アクションボタン群 -->
+          <div class="space-y-2.5 pt-1">
+            <button
+              type="button"
+              id="btn-next-layer"
+              class="w-full py-3.5 px-5 rounded-2xl font-rounded font-bold text-sm sm:text-base text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 active:scale-[0.99] shadow-lg shadow-amber-900/20 transition-all flex items-center justify-center gap-2"
+            >
+              <span id="btn-next-label">この答えで次の階段へ降りる</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="btn-stop-here"
+              class="w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1.5"
+            >
+              <span>ここで止める（まだ言葉にならない）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- フッター（スタートへ戻る小リンク） -->
+      <div class="text-center pt-2">
+        <button type="button" id="btn-abort-to-start" class="text-xs opacity-60 hover:opacity-100 underline underline-offset-4 transition">
+          出発点の選択に戻る
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. 結果画面（気づきの設計：なぜの階段マップ）
+         ======================================================================== -->
+    <section id="screen-result" class="hidden w-full space-y-6 text-slate-100 pb-8">
+
+      <!-- 発掘完了ヘッダー -->
+      <header class="text-center space-y-3 pt-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-xs font-medium">
+          <span>✦</span>
+          <span id="result-badge-text">探検の記録が完成しました</span>
+        </div>
+        <h1 class="font-rounded text-2xl sm:text-3xl font-bold text-amber-50 tracking-tight">
+          なぜの階段マップ
+        </h1>
+        <p id="result-summary-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+          表層の理由から奥底まで、あなたが降りてきた道筋を外から眺めてみよう。
+        </p>
+      </header>
+
+      <!-- ① なぜの階段マップ（縦の段々レイアウト） -->
+      <div class="glass-dark rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h2 class="font-rounded text-base font-bold text-amber-200 flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h5v5h5v5h6"/>
+            </svg>
+            降りてきた階段の軌跡
+          </h2>
+          <span id="result-depth-pill" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-amber-100">
+            到達：地下 50m
+          </span>
+        </div>
+
+        <!-- 階段ステップ描画領域 -->
+        <div id="staircase-map-container" class="space-y-3 pt-1">
+          <!-- JSで段差付きステップを生成 -->
+        </div>
+      </div>
+
+      <!-- ② 最深層のキーワード（AIによる仮説） -->
+      <div class="glass-dark rounded-3xl p-5 sm:p-6 space-y-4 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-300/90 flex items-center gap-1.5">
+            <span>✦</span> 発掘された仮説
+          </span>
+          <h2 class="font-rounded text-base sm:text-lg font-bold text-amber-50">
+            あなたの核は、こんな言葉に近いかもしれません
+          </h2>
+        </div>
+
+        <!-- ローディング状態 -->
+        <div id="ai-loading" class="py-6 flex flex-col items-center justify-center gap-3 text-slate-300">
+          <div class="w-8 h-8 rounded-full border-2 border-amber-300/30 border-t-amber-300 animate-spin"></div>
+          <p class="text-xs sm:text-sm animate-pulse">発掘した言葉を分析しています…</p>
+        </div>
+
+        <!-- AI結果表示エリア -->
+        <div id="ai-result-content" class="hidden space-y-4">
+          <!-- キーワードチップ -->
+          <div id="ai-keywords-list" class="flex flex-wrap gap-2">
+            <!-- JSで挿入 -->
+          </div>
+
+          <!-- やさしい仮説コメント -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
+            <p id="ai-hypothesis-comment"></p>
+            <p class="text-[11px] text-slate-400 pt-1">
+              ※ これは階段の言葉から見えたひとつの仮説です。「ちょっと違うな」と感じたら、その違和感も大事なヒントになります。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 志望理由の種文（編集可能） -->
+      <div class="glass-dark rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold tracking-wider uppercase text-amber-300/90 flex items-center gap-1.5">
+            <span>🌱</span> 持ち帰る言葉
+          </span>
+          <h2 class="font-rounded text-base sm:text-lg font-bold text-amber-50">
+            志望理由の「種文」
+          </h2>
+          <p class="text-xs text-slate-300">
+            階段の流れを1〜2文にまとめました。しっくりくる表現に自由に書き換えてみてください。
+          </p>
+        </div>
+
+        <textarea
+          id="input-seed-statement"
+          rows="4"
+          class="w-full rounded-2xl bg-slate-900/75 border border-amber-300/25 px-4 py-3.5 text-sm sm:text-base text-amber-50 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition resize-none"
+          placeholder="種文を生成しています…"
+        ></textarea>
+
+        <button
+          type="button"
+          id="btn-copy-result"
+          class="w-full py-3.5 px-5 rounded-2xl font-rounded font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 active:scale-[0.99] shadow-lg shadow-amber-950/30 transition-all flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+          </svg>
+          <span>マップと種文をテキストでコピー</span>
+        </button>
+      </div>
+
+      <!-- ④ 次のアクション -->
+      <div class="pt-1 text-center">
+        <button
+          type="button"
+          id="btn-restart"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-rounded font-bold text-sm text-amber-100 bg-white/10 hover:bg-white/15 border border-white/15 transition"
+        >
+          別の出発点でもう一度探検する
+        </button>
+      </div>
+    </section>
+
+    <!-- さりげないフッター -->
+    <footer class="mt-8 text-center text-[11px] opacity-55">
+      5 Whys ラリー — 探検プロトタイプ
+    </footer>
+  </main>
+
+  <!-- コピー完了トースト通知 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl transition-all duration-300 flex items-center gap-2">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-message">マップと種文をコピーしました</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 定数・マスターデータ定義
+    // =========================================================================
+    const PRESETS = {
+      keyword: [
+        '古いものに新しい命を吹き込みたい',
+        '言葉にならない気持ちをデザインで届けたい',
+        '子どもが安心して挑戦できる場をつくりたい'
+      ],
+      strength: [
+        '人の小さな変化に気づく力',
+        'バラバラな意見をまとめる力',
+        'まず自分で試してみる行動力'
+      ]
+    };
+
+    // 5層のメタデータ（尋問にせず「探検・発掘」として設計）
+    const LAYERS = [
+      {
+        level: 1,
+        depth: 10,
+        name: '表層の理由',
+        kicker: '第1層・浅い地表',
+        question: 'まず最初の階段。なぜそれが気になったり、やりたいと思うんだろう？',
+        placeholder: '例：昔からそういう場面を見るとワクワクするから、身近に課題を感じたから…',
+        hints: [
+          '最近「いいな」と思った出来事はある？',
+          'もし時間やお金の制限がなかったら、どんなところが魅力？'
+        ],
+        darkTheme: false,
+        mapAccent: 'border-amber-300/60 bg-amber-400/10 text-amber-200'
+      },
+      {
+        level: 2,
+        depth: 20,
+        name: 'きっかけ・感情の地層',
+        kicker: '第2層・赤土の層',
+        question: 'もう一段降りてみよう。その奥には、どんな気持ちや体験がありそう？',
+        placeholder: '例：以前こんな経験をして嬉しかった／悔しかった、こういう瞬間が好き…',
+        hints: [
+          '誰の顔や、どんな風景が浮かんでくる？',
+          'どんな瞬間がいちばんうれしい・ほっとする？'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-orange-300/60 bg-orange-400/10 text-orange-200'
+      },
+      {
+        level: 3,
+        depth: 30,
+        name: '価値観の入り口',
+        kicker: '第3層・夕暮れの岩層',
+        question: 'このあたりから、大事にしている価値観が見えてくるかも。なぜそれを大切にしたいと思う？',
+        placeholder: '例：人が自分らしくいられることが大事だと思うから…',
+        hints: [
+          'もしそれが世の中からなくなったら、どんな気持ちになる？',
+          '自分が「これだけは大事にしたい」と思うルールはある？'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-purple-300/60 bg-purple-400/10 text-purple-200'
+      },
+      {
+        level: 4,
+        depth: 40,
+        name: '理想の景色',
+        kicker: '第4層・深い岩盤',
+        question: 'さらに深い層へ。それが叶ったり実現したりすると、どんな良いことが起きそう？',
+        placeholder: '例：周りの人が挑戦しやすくなる、地域に温かい居場所が増える…',
+        hints: [
+          'それによって笑顔になりそうな人は誰？',
+          '5年後・10年後にどんな景色が広がっていたら素敵？'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-indigo-300/60 bg-indigo-400/10 text-indigo-200'
+      },
+      {
+        level: 5,
+        depth: 50,
+        name: '最深層・価値観の核',
+        kicker: '第5層・鉱脈の最深層',
+        question: 'いよいよ最深層。いちばん根っこにある「譲れない思い」は何だろう？',
+        placeholder: '例：誰かの可能性が埋もれてしまうのがいやだ、つながりの中で人は変われると信じている…',
+        hints: [
+          '短いひとこと・フレーズにするとしたら？',
+          'うまくまとまらなくても、いま胸にある温度感をそのまま書いてみよう'
+        ],
+        darkTheme: true,
+        mapAccent: 'border-emerald-300/70 bg-emerald-400/15 text-emerald-200'
+      }
+    ];
+
+    // =========================================================================
+    // アプリケーション状態
+    // =========================================================================
+    const state = {
+      activeTab: 'custom',          // 'custom' | 'keyword' | 'strength'
+      selectedPreset: '',           // プリセット選択中の文
+      timerDuration: 60,            // 60 | 45 | 0(なし)
+      startingPoint: '',            // 確定した出発点の文
+      startingSource: '自分で書いた言葉',
+      currentLayerIndex: 0,         // 0〜4 (第1層〜第5層)
+      answers: [],                  // [{ level, depth, name, text }]
+      stuckLayer: null,             // 途中で止まった層番号 (1〜5) または null
+      stuckDraft: '',               // 止まったときに書きかけていた文字
+      timerId: null,
+      remainingSeconds: 60,
+      aiKeywords: [],
+      aiHypothesis: '',
+      aiSeedStatement: ''
+    };
+
+    // =========================================================================
+    // DOM 参照
+    // =========================================================================
+    const el = {
+      // Screens
+      screenStart: document.getElementById('screen-start'),
+      screenExplore: document.getElementById('screen-explore'),
+      screenResult: document.getElementById('screen-result'),
+      // Backgrounds
+      bgLayers: {
+        surface: document.getElementById('bg-surface'),
+        1: document.getElementById('bg-layer-1'),
+        2: document.getElementById('bg-layer-2'),
+        3: document.getElementById('bg-layer-3'),
+        4: document.getElementById('bg-layer-4'),
+        5: document.getElementById('bg-layer-5'),
+        result: document.getElementById('bg-result'),
+      },
+      strataLines: document.getElementById('strata-lines'),
+      particles: document.getElementById('particles-container'),
+      // Overlay
+      descendOverlay: document.getElementById('descend-overlay'),
+      overlayLantern: document.getElementById('overlay-lantern'),
+      overlayDepthLabel: document.getElementById('overlay-depth-label'),
+      overlayLayerSub: document.getElementById('overlay-layer-sub'),
+      // Start
+      tabBtns: document.querySelectorAll('.tab-btn'),
+      panels: {
+        custom: document.getElementById('panel-custom'),
+        keyword: document.getElementById('panel-keyword'),
+        strength: document.getElementById('panel-strength'),
+      },
+      inputStartCustom: document.getElementById('input-start-custom'),
+      presetKeywordList: document.getElementById('preset-keyword-list'),
+      presetStrengthList: document.getElementById('preset-strength-list'),
+      timerOpts: document.querySelectorAll('.timer-opt'),
+      startError: document.getElementById('start-error'),
+      btnStartExplore: document.getElementById('btn-start-explore'),
+      // Explore
+      exploreDepthText: document.getElementById('explore-depth-text'),
+      exploreLayerBadge: document.getElementById('explore-layer-badge'),
+      exploreStrataName: document.getElementById('explore-strata-name'),
+      miniStairs: document.getElementById('mini-stairs'),
+      timerContainer: document.getElementById('timer-container'),
+      timerSeconds: document.getElementById('timer-seconds'),
+      timerBar: document.getElementById('timer-bar'),
+      timerStatusText: document.getElementById('timer-status-text'),
+      timeoutBanner: document.getElementById('timeout-banner'),
+      exploreCardWrapper: document.getElementById('explore-card-wrapper'),
+      prevStepBox: document.getElementById('prev-step-box'),
+      prevStepLabel: document.getElementById('prev-step-label'),
+      prevStepText: document.getElementById('prev-step-text'),
+      btnToggleHistory: document.getElementById('btn-toggle-history'),
+      historyDrawer: document.getElementById('history-drawer'),
+      currentLayerCard: document.getElementById('current-layer-card'),
+      questionKicker: document.getElementById('question-kicker'),
+      questionText: document.getElementById('question-text'),
+      inputLayerAnswer: document.getElementById('input-layer-answer'),
+      btnToggleHint: document.getElementById('btn-toggle-hint'),
+      hintBox: document.getElementById('hint-box'),
+      answerGentleNotice: document.getElementById('answer-gentle-notice'),
+      btnNextLayer: document.getElementById('btn-next-layer'),
+      btnNextLabel: document.getElementById('btn-next-label'),
+      btnStopHere: document.getElementById('btn-stop-here'),
+      btnAbortToStart: document.getElementById('btn-abort-to-start'),
+      // Result
+      resultBadgeText: document.getElementById('result-badge-text'),
+      resultSummarySubtitle: document.getElementById('result-summary-subtitle'),
+      resultDepthPill: document.getElementById('result-depth-pill'),
+      staircaseMapContainer: document.getElementById('staircase-map-container'),
+      aiLoading: document.getElementById('ai-loading'),
+      aiResultContent: document.getElementById('ai-result-content'),
+      aiKeywordsList: document.getElementById('ai-keywords-list'),
+      aiHypothesisComment: document.getElementById('ai-hypothesis-comment'),
+      inputSeedStatement: document.getElementById('input-seed-statement'),
+      btnCopyResult: document.getElementById('btn-copy-result'),
+      btnRestart: document.getElementById('btn-restart'),
+      // Toast
+      toast: document.getElementById('toast'),
+      toastMessage: document.getElementById('toast-message'),
+    };
+
+    // =========================================================================
+    // 初期化処理
+    // =========================================================================
+    function init() {
+      renderPresets();
+      createParticles();
+      bindEvents();
+      setBackground('surface');
+    }
+
+    /** プリセット選択肢ボタンを生成 */
+    function renderPresets() {
+      const buildButtons = (container, items, sourceType) => {
+        container.innerHTML = '';
+        items.forEach((text) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-item w-full text-left px-4 py-3 rounded-2xl border border-stone-300/80 bg-white/85 hover:bg-amber-50/90 hover:border-amber-400 text-xs sm:text-sm text-stone-700 font-medium transition-all flex items-center justify-between gap-2';
+          btn.dataset.value = text;
+          btn.dataset.source = sourceType;
+          btn.innerHTML = `
+            <span>${escapeHtml(text)}</span>
+            <span class="check-dot w-4 h-4 rounded-full border border-stone-300 shrink-0 flex items-center justify-center text-[10px] text-white transition"></span>
+          `;
+          btn.addEventListener('click', () => selectPreset(btn, text));
+          container.appendChild(btn);
+        });
+      };
+      buildButtons(el.presetKeywordList, PRESETS.keyword, 'keyword');
+      buildButtons(el.presetStrengthList, PRESETS.strength, 'strength');
+    }
+
+    function selectPreset(clickedBtn, text) {
+      state.selectedPreset = text;
+      el.startError.classList.add('hidden');
+      document.querySelectorAll('.preset-item').forEach((btn) => {
+        const isSelected = btn === clickedBtn;
+        btn.classList.toggle('border-amber-500', isSelected);
+        btn.classList.toggle('bg-amber-50', isSelected);
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-amber-400/50', isSelected);
+        const dot = btn.querySelector('.check-dot');
+        dot.classList.toggle('bg-amber-500', isSelected);
+        dot.classList.toggle('border-amber-500', isSelected);
+        dot.textContent = isSelected ? '✓' : '';
+      });
+    }
+
+    /** 深い地層でほのかに光る鉱脈パーティクルを生成 */
+    function createParticles() {
+      const container = el.particles;
+      container.innerHTML = '';
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        const size = 2 + Math.random() * 4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.background = i % 3 === 0 ? '#6ee7b7' : '#fcd34d';
+        dot.style.setProperty('--dur', `${4 + Math.random() * 5}s`);
+        dot.style.setProperty('--delay', `${Math.random() * 4}s`);
+        container.appendChild(dot);
+      }
+    }
+
+    // =========================================================================
+    // イベントリスナー登録
+    // =========================================================================
+    function bindEvents() {
+      // 出発点タブ切り替え
+      el.tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          state.activeTab = tab;
+          el.startError.classList.add('hidden');
+
+          el.tabBtns.forEach((b) => {
+            const active = b.dataset.tab === tab;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-stone-800', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-stone-600', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+
+          Object.entries(el.panels).forEach(([key, panel]) => {
+            panel.classList.toggle('hidden', key !== tab);
+          });
+        });
+      });
+
+      // タイマー切り替え
+      el.timerOpts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timerDuration = Number(btn.dataset.timer);
+          el.timerOpts.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-stone-800', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-stone-600', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+        });
+      });
+
+      // 探検開始
+      el.btnStartExplore.addEventListener('click', handleStartExplore);
+
+      // 入力時に注意メッセージ非表示
+      el.inputStartCustom.addEventListener('input', () => el.startError.classList.add('hidden'));
+      el.inputLayerAnswer.addEventListener('input', () => el.answerGentleNotice.classList.add('hidden'));
+
+      // 次の階段へ降りる
+      el.btnNextLayer.addEventListener('click', handleNextLayer);
+
+      // ここで止める
+      el.btnStopHere.addEventListener('click', handleStopHere);
+
+      // 履歴ドロワー開閉
+      el.btnToggleHistory.addEventListener('click', () => {
+        const isHidden = el.historyDrawer.classList.toggle('hidden');
+        el.btnToggleHistory.textContent = isHidden ? 'これまでの階段を見る' : '履歴を閉じる';
+      });
+
+      // ヒント開閉
+      el.btnToggleHint.addEventListener('click', () => {
+        el.hintBox.classList.toggle('hidden');
+      });
+
+      // スタート画面に戻る
+      el.btnAbortToStart.addEventListener('click', resetToStart);
+      el.btnRestart.addEventListener('click', resetToStart);
+
+      // コピーボタン
+      el.btnCopyResult.addEventListener('click', handleCopyResult);
+    }
+
+    // =========================================================================
+    // 背景・テーマ制御
+    // =========================================================================
+    function setBackground(key) {
+      Object.entries(el.bgLayers).forEach(([k, node]) => {
+        node.style.opacity = String(k) === String(key) ? '1' : '0';
+      });
+
+      // 地層ラインを深度に合わせて少しスクロールさせる演出
+      const shiftMap = { surface: 0, 1: -24, 2: -56, 3: -92, 4: -132, 5: -176, result: -200 };
+      el.strataLines.style.transform = `translateY(${shiftMap[key] || 0}px)`;
+
+      // 深い層（3〜5・結果画面）では鉱脈のきらめきを表示
+      const showParticles = key === 3 || key === 4 || key === 5 || key === 'result';
+      el.particles.style.opacity = showParticles ? '1' : '0';
+    }
+
+    // =========================================================================
+    // 画面遷移：スタート → 探検
+    // =========================================================================
+    function handleStartExplore() {
+      let chosen = '';
+      if (state.activeTab === 'custom') {
+        chosen = el.inputStartCustom.value.trim();
+        state.startingSource = '自分で書いた言葉';
+      } else {
+        chosen = state.selectedPreset;
+        state.startingSource = state.activeTab === 'keyword' ? 'キーワードゲームから' : '強みカードから';
+      }
+
+      if (!chosen) {
+        el.startError.classList.remove('hidden');
+        return;
+      }
+
+      state.startingPoint = chosen;
+      state.currentLayerIndex = 0;
+      state.answers = [];
+      state.stuckLayer = null;
+      state.stuckDraft = '';
+
+      // 画面切り替え（下降演出付きで第1層へ）
+      playDescendTransition(1, () => {
+        el.screenStart.classList.add('hidden');
+        el.screenResult.classList.add('hidden');
+        el.screenExplore.classList.remove('hidden');
+        renderCurrentLayer(true);
+      });
+    }
+
+    // =========================================================================
+    // 階段を降りるトランジション演出
+    // =========================================================================
+    function playDescendTransition(targetLevel, onMidpoint) {
+      const layer = LAYERS[targetLevel - 1];
+      el.overlayDepthLabel.textContent = `地下 ${layer.depth}m へ降りています…`;
+      el.overlayLayerSub.textContent = `第${layer.level}層：${layer.name}`;
+
+      // ランタンアニメーションをリスタート
+      el.overlayLantern.classList.remove('animate-step-drop');
+      void el.overlayLantern.offsetWidth;
+      el.overlayLantern.classList.add('animate-step-drop');
+
+      el.descendOverlay.classList.remove('hidden');
+      el.descendOverlay.classList.add('flex');
+
+      // 背景色を先に切り替えて潜っていく感覚を演出
+      setBackground(targetLevel);
+
+      setTimeout(() => {
+        if (typeof onMidpoint === 'function') onMidpoint();
+      }, 320);
+
+      setTimeout(() => {
+        el.descendOverlay.classList.add('hidden');
+        el.descendOverlay.classList.remove('flex');
+      }, 680);
+    }
+
+    // =========================================================================
+    // 探検画面の描画
+    // =========================================================================
+    function renderCurrentLayer(animateEnter = false) {
+      const layer = LAYERS[state.currentLayerIndex];
+      const isDark = layer.darkTheme;
+
+      // 全体の文字色調整
+      document.body.style.color = isDark ? '#f8fafc' : '#3b2f26';
+
+      // 深度・ラベル更新
+      el.exploreDepthText.textContent = `地下 ${layer.depth}m`;
+      el.exploreLayerBadge.textContent = `第${layer.level}層 / 5`;
+      el.exploreStrataName.textContent = layer.name;
+
+      // 5段のミニ階段インジケーターを描画
+      renderMiniStairs(layer.level);
+
+      // カードのテーマスタイル（第1層は明るい地表、第2層以降は深い地層）
+      if (isDark) {
+        el.prevStepBox.className = 'rounded-2xl p-4 bg-white/10 border border-white/15 text-slate-100';
+        el.currentLayerCard.className = 'glass-dark rounded-3xl p-5 sm:p-6 space-y-4 text-slate-100';
+        el.questionKicker.className = 'text-amber-300';
+        el.inputLayerAnswer.className = 'w-full rounded-2xl bg-slate-900/60 border border-white/20 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-slate-400 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/70 transition resize-none';
+        el.btnToggleHint.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-white/10 text-amber-200 hover:bg-white/15 transition';
+        el.hintBox.className = 'hidden mt-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-1 bg-amber-400/10 border border-amber-300/25 text-amber-100';
+        el.btnStopHere.className = 'w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-medium text-slate-200 bg-white/10 hover:bg-white/15 border border-white/15 transition flex items-center justify-center gap-1.5';
+      } else {
+        el.prevStepBox.className = 'rounded-2xl p-4 bg-white/60 border border-amber-900/15 text-stone-800';
+        el.currentLayerCard.className = 'glass-light rounded-3xl p-5 sm:p-6 space-y-4 text-stone-800';
+        el.questionKicker.className = 'text-amber-700';
+        el.inputLayerAnswer.className = 'w-full rounded-2xl bg-white/95 border border-stone-300/90 px-4 py-3.5 text-sm sm:text-base text-stone-800 placeholder:text-stone-400 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/60 transition resize-none';
+        el.btnToggleHint.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-amber-900/10 text-amber-900 hover:bg-amber-900/15 transition';
+        el.hintBox.className = 'hidden mt-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-1 bg-amber-100/80 border border-amber-300/60 text-stone-700';
+        el.btnStopHere.className = 'w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-medium text-stone-700 bg-stone-200/70 hover:bg-stone-300/70 border border-stone-300/60 transition flex items-center justify-center gap-1.5';
+      }
+
+      // ひとつ上の段の言葉
+      if (state.answers.length === 0) {
+        el.prevStepLabel.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span> 出発点の言葉（${escapeHtml(state.startingSource)}）`;
+        el.prevStepText.textContent = state.startingPoint;
+        el.btnToggleHistory.classList.add('hidden');
+      } else {
+        const last = state.answers[state.answers.length - 1];
+        el.prevStepLabel.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span> ひとつ上の段（第${last.level}層）の言葉`;
+        el.prevStepText.textContent = last.text;
+        el.btnToggleHistory.classList.remove('hidden');
+        el.btnToggleHistory.textContent = 'これまでの階段を見る';
+        renderHistoryDrawer();
+      }
+      el.historyDrawer.classList.add('hidden');
+
+      // 問いかけ・ヒント・ボタン文言
+      el.questionKicker.textContent = layer.kicker;
+      el.questionText.textContent = layer.question;
+      el.inputLayerAnswer.value = '';
+      el.inputLayerAnswer.placeholder = layer.placeholder;
+      el.answerGentleNotice.classList.add('hidden');
+      el.timeoutBanner.classList.add('hidden');
+
+      el.hintBox.innerHTML = layer.hints.map((h) => `<p>・${escapeHtml(h)}</p>`).join('');
+
+      el.btnNextLabel.textContent =
+        layer.level === 5 ? '発掘を完了してマップを見る' : `この答えで第${layer.level + 1}層へ降りる`;
+
+      // カード登場アニメーション
+      if (animateEnter) {
+        el.exploreCardWrapper.classList.remove('card-enter');
+        void el.exploreCardWrapper.offsetWidth;
+        el.exploreCardWrapper.classList.add('card-enter');
+      }
+
+      // タイマー開始
+      startLayerTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /** 5段のミニ階段インジケーター（左上が浅く、右下へ降りていく形） */
+    function renderMiniStairs(currentLevel) {
+      el.miniStairs.innerHTML = '';
+      const heights = ['h-8', 'h-6', 'h-5', 'h-3.5', 'h-2'];
+      for (let i = 1; i <= 5; i++) {
+        const stepWrap = document.createElement('div');
+        stepWrap.className = 'flex flex-col items-center justify-end h-full';
+
+        // 現在位置の上に小さな光る点（ランタン）
+        if (i === currentLevel) {
+          const dot = document.createElement('span');
+          dot.className = 'w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] mb-1 animate-pulse';
+          stepWrap.appendChild(dot);
+        }
+
+        const bar = document.createElement('div');
+        const passed = i < currentLevel;
+        const active = i === currentLevel;
+        bar.className = `w-3.5 rounded-t-sm transition-all duration-500 ${heights[i - 1]} ${
+          active
+            ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]'
+            : passed
+            ? 'bg-emerald-300/70'
+            : 'bg-white/25'
+        }`;
+        stepWrap.appendChild(bar);
+        el.miniStairs.appendChild(stepWrap);
+      }
+    }
+
+    /** 折りたたみ履歴の描画 */
+    function renderHistoryDrawer() {
+      const items = [
+        `<div class="flex gap-2"><span class="opacity-65 shrink-0">出発点:</span><span>${escapeHtml(state.startingPoint)}</span></div>`,
+        ...state.answers.map(
+          (a) => `<div class="flex gap-2"><span class="opacity-65 shrink-0">第${a.level}層:</span><span>${escapeHtml(a.text)}</span></div>`
+        )
+      ];
+      el.historyDrawer.innerHTML = items.join('');
+    }
+
+    // =========================================================================
+    // やさしいカウントダウンタイマー（赤く点滅させない・入力を消さない）
+    // =========================================================================
+    function stopLayerTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startLayerTimer() {
+      stopLayerTimer();
+      if (state.timerDuration === 0) {
+        el.timerContainer.classList.add('hidden');
+        return;
+      }
+
+      el.timerContainer.classList.remove('hidden');
+      state.remainingSeconds = state.timerDuration;
+      el.timerSeconds.textContent = state.remainingSeconds;
+      el.timerStatusText.textContent = '焦らず、いま浮かんだ言葉で大丈夫';
+      el.timerBar.style.width = '100%';
+
+      state.timerId = setInterval(() => {
+        state.remainingSeconds -= 1;
+        if (state.remainingSeconds <= 0) {
+          state.remainingSeconds = 0;
+          el.timerSeconds.textContent = '0';
+          el.timerBar.style.width = '0%';
+          el.timerStatusText.textContent = '目安の時間になりました（このまま書き続けてもOK）';
+          el.timeoutBanner.classList.remove('hidden');
+          stopLayerTimer();
+          return;
+        }
+        el.timerSeconds.textContent = state.remainingSeconds;
+        const pct = (state.remainingSeconds / state.timerDuration) * 100;
+        el.timerBar.style.width = `${pct}%`;
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 次の層へ進む / ここで止める
+    // =========================================================================
+    function handleNextLayer() {
+      const text = el.inputLayerAnswer.value.trim();
+      if (!text) {
+        el.answerGentleNotice.classList.remove('hidden');
+        el.inputLayerAnswer.focus();
+        return;
+      }
+
+      stopLayerTimer();
+      const layer = LAYERS[state.currentLayerIndex];
+      state.answers.push({
+        level: layer.level,
+        depth: layer.depth,
+        name: layer.name,
+        text
+      });
+
+      if (state.currentLayerIndex < LAYERS.length - 1) {
+        state.currentLayerIndex += 1;
+        const nextLevel = LAYERS[state.currentLayerIndex].level;
+        playDescendTransition(nextLevel, () => {
+          renderCurrentLayer(true);
+        });
+      } else {
+        // 第5層完了 → 結果画面へ
+        showResultScreen();
+      }
+    }
+
+    function handleStopHere() {
+      stopLayerTimer();
+      const layer = LAYERS[state.currentLayerIndex];
+      state.stuckLayer = layer.level;
+      state.stuckDraft = el.inputLayerAnswer.value.trim();
+      showResultScreen();
+    }
+
+    // =========================================================================
+    // 結果画面：なぜの階段マップ ＆ AI仮説生成
+    // =========================================================================
+    function showResultScreen() {
+      setBackground('result');
+      document.body.style.color = '#f8fafc';
+
+      el.screenStart.classList.add('hidden');
+      el.screenExplore.classList.add('hidden');
+      el.screenResult.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const reachedCount = state.answers.length;
+      const reachedDepth = reachedCount > 0 ? state.answers[reachedCount - 1].depth : 0;
+
+      // ヘッダー文言（詰まった層もポジティブに扱う）
+      if (state.stuckLayer === null && reachedCount === 5) {
+        el.resultBadgeText.textContent = '第5層（最深層）まで到達';
+        el.resultDepthPill.textContent = '到達：地下 50m';
+        el.resultSummarySubtitle.textContent =
+          '5つの階段を降りきりました。表層の理由から最深層まで、自分がたどった道筋を外から眺めてみよう。';
+      } else if (reachedCount === 0) {
+        el.resultBadgeText.textContent = `第${state.stuckLayer}層に「言葉の種」を発見`;
+        el.resultDepthPill.textContent = '地表・第1層の入口';
+        el.resultSummarySubtitle.textContent =
+          '言葉にする手前で立ち止まれたことも大切な気づき。まだ言葉になっていない大事なものがある場所を記録しました。';
+      } else {
+        el.resultBadgeText.textContent = `第${reachedCount}層まで探検・第${state.stuckLayer}層に「言葉の種」を発見`;
+        el.resultDepthPill.textContent = `到達：地下 ${reachedDepth}m`;
+        el.resultSummarySubtitle.textContent =
+          '途中で止まった場所は、失敗ではなく「まだ言葉になっていない大事なものがある場所」です。';
+      }
+
+      renderStaircaseMap();
+      generateAIInsights();
+    }
+
+    /** 縦の階段マップを段差レイアウトで描画 */
+    function renderStaircaseMap() {
+      const container = el.staircaseMapContainer;
+      container.innerHTML = '';
+
+      // スマホでもはみ出さない段階的なインデントクラス
+      const indents = [
+        'ml-0',
+        'ml-2 sm:ml-4',
+        'ml-4 sm:ml-8',
+        'ml-6 sm:ml-12',
+        'ml-8 sm:ml-16',
+        'ml-10 sm:ml-20'
+      ];
+
+      // 0段目：出発点
+      const startNode = document.createElement('div');
+      startNode.className = `stair-reveal relative rounded-2xl p-4 bg-white/10 border border-white/20 ${indents[0]}`;
+      startNode.style.animationDelay = '0.05s';
+      startNode.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-300/20 text-amber-200">
+            地表・出発点
+          </span>
+          <span class="text-[11px] text-slate-400">0m</span>
+        </div>
+        <p class="font-rounded text-sm sm:text-base font-medium text-white leading-relaxed">${escapeHtml(state.startingPoint)}</p>
+      `;
+      container.appendChild(startNode);
+
+      // 降りた各層のステップ
+      state.answers.forEach((ans, idx) => {
+        const layerMeta = LAYERS[ans.level - 1];
+        const indentClass = indents[Math.min(idx + 1, indents.length - 1)];
+
+        // 段差をつなぐ小さな矢印コネクタ
+        const connector = document.createElement('div');
+        connector.className = `flex items-center gap-1.5 text-[11px] text-amber-300/75 pl-3 ${indents[idx]}`;
+        connector.innerHTML = `<span>↳</span><span>なぜ？</span>`;
+        container.appendChild(connector);
+
+        const step = document.createElement('div');
+        step.className = `stair-reveal relative rounded-2xl p-4 border ${layerMeta.mapAccent} ${indentClass}`;
+        step.style.animationDelay = `${0.14 * (idx + 1)}s`;
+        step.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-bold tracking-wide">
+              第${ans.level}層｜${escapeHtml(ans.name)}
+            </span>
+            <span class="text-[11px] opacity-75">地下 ${ans.depth}m</span>
+          </div>
+          <p class="font-rounded text-sm sm:text-base text-white leading-relaxed">${escapeHtml(ans.text)}</p>
+        `;
+        container.appendChild(step);
+      });
+
+      // 途中で止まった場合：特別な光る点線マーカーを表示
+      if (state.stuckLayer !== null) {
+        const stuckIdx = state.answers.length + 1;
+        const indentClass = indents[Math.min(stuckIdx, indents.length - 1)];
+        const prevIndent = indents[Math.min(state.answers.length, indents.length - 1)];
+
+        const connector = document.createElement('div');
+        connector.className = `flex items-center gap-1.5 text-[11px] text-emerald-300/80 pl-3 ${prevIndent}`;
+        connector.innerHTML = `<span>↳</span><span>ここで立ち止まった</span>`;
+        container.appendChild(connector);
+
+        const stuckStep = document.createElement('div');
+        stuckStep.className = `stair-reveal rounded-2xl p-4 border-2 border-dashed border-amber-300/60 bg-amber-400/10 ${indentClass}`;
+        stuckStep.style.animationDelay = `${0.14 * stuckIdx}s`;
+
+        const draftHtml = state.stuckDraft
+          ? `<p class="mt-2 text-xs text-amber-100/85 bg-black/20 rounded-xl px-3 py-2">書きかけのメモ：「${escapeHtml(state.stuckDraft)}」</p>`
+          : '';
+
+        stuckStep.innerHTML = `
+          <div class="flex items-center gap-1.5 text-amber-200 font-rounded font-bold text-xs sm:text-sm">
+            <span class="animate-pulse">✦</span>
+            <span>まだ言葉になっていない大事なものがある場所（第${state.stuckLayer}層）</span>
+          </div>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            ここで手が止まったのは、自分でもまだ気づいていない本音や価値観が眠っているサインかもしれません。少し時間を置いてまた覗いてみるのもおすすめです。
+          </p>
+          ${draftHtml}
+        `;
+        container.appendChild(stuckStep);
+      }
+    }
+
+    // =========================================================================
+    // Gemini API 呼び出し（最深層キーワード仮説 & 志望理由の種文）
+    // =========================================================================
+    async function generateAIInsights() {
+      el.aiLoading.classList.remove('hidden');
+      el.aiResultContent.classList.add('hidden');
+      el.inputSeedStatement.value = '';
+      el.inputSeedStatement.placeholder = '階段の言葉から種文を組み立てています…';
+
+      try {
+        const result = await fetchGeminiInsightsWithRetry();
+        applyAIInsights(result);
+      } catch (_err) {
+        // APIエラーやオフライン時はローカルフォールバックで体験を途切れさせない
+        const fallback = buildLocalFallbackInsights();
+        applyAIInsights(fallback);
+      }
+    }
+
+    async function fetchGeminiInsightsWithRetry() {
+      const apiKey = ""; // 実行環境から自動供給されます
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const systemPrompt = `あなたは高校生の自己分析に寄り添う、温かく知的な探検ガイドです。
+以下のルールを厳格に守って日本語で出力してください：
+1. 絶対に断定しない。最深層の解釈は必ず「〜かもしれません」「〜という仮説が見えてきます」など仮説の形で返す。
+2. 途中で止まった（詰まった）ことを絶対に責めない・失敗として扱わない。「まだ言葉になっていない大事なものがある場所」として温かく肯定する。
+3. 不安を煽らない。評価や点数づけをしない。
+4. keywordsは最深層の核を表す1〜3個の短い日本語フレーズ（各2〜12文字程度）。
+5. hypothesisCommentは2〜3文のやさしい仮説コメント。
+6. seedStatementは階段全体の流れを「〇〇が好き（／やりたい）。なぜなら〜だからだ。だから大学（これから）では〜を学び、探求したい。」のような1〜2文の志望理由の種文に変換したもの。`;
+
+      const stepsText = state.answers.length > 0
+        ? state.answers.map((a) => `・第${a.level}層（${a.name}）：${a.text}`).join('\n')
+        : '（まだ第1層の入口で立ち止まりました）';
+
+      const stuckInfo = state.stuckLayer
+        ? `\n・立ち止まった層：第${state.stuckLayer}層${state.stuckDraft ? `（書きかけの言葉：「${state.stuckDraft}」）` : ''}`
+        : '\n・第5層（最深層）まで到達しました。';
+
+      const userQuery = `以下の「5 Whys ラリー」の探検記録から、最深層の仮説キーワード、やさしい仮説コメント、志望理由の種文を作成してください。
+
+・出発点：${state.startingPoint}
+${stepsText}${stuckInfo}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              keywords: {
+                type: "ARRAY",
+                items: { type: "STRING" }
+              },
+              hypothesisComment: { type: "STRING" },
+              seedStatement: { type: "STRING" }
+            },
+            required: ["keywords", "hypothesisComment", "seedStatement"]
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      let lastError = null;
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('Empty response');
+
+          const parsed = JSON.parse(rawText);
+          if (
+            Array.isArray(parsed.keywords) &&
+            parsed.keywords.length > 0 &&
+            typeof parsed.hypothesisComment === 'string' &&
+            typeof parsed.seedStatement === 'string'
+          ) {
+            return {
+              keywords: parsed.keywords.slice(0, 3),
+              hypothesisComment: parsed.hypothesisComment,
+              seedStatement: parsed.seedStatement
+            };
+          }
+          throw new Error('Invalid schema');
+        } catch (err) {
+          lastError = err;
+          if (attempt < delays.length) {
+            await new Promise((res) => setTimeout(res, delays[attempt]));
+          }
+        }
+      }
+      throw lastError;
+    }
+
+    /** オフライン・API失敗時の自然なローカルフォールバック生成 */
+    function buildLocalFallbackInsights() {
+      const deepest = state.answers.length > 0
+        ? state.answers[state.answers.length - 1].text
+        : (state.stuckDraft || state.startingPoint);
+
+      // 入力文から特徴的な言葉（助詞で区切った長めの語句）を簡易抽出
+      const fragments = deepest
+        .split(/[、。！？\s　・／,.\n]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 2);
+
+      const keywords = [];
+      if (fragments.length > 0) {
+        keywords.push(fragments[0].slice(0, 12));
+      }
+      if (fragments.length > 1) {
+        keywords.push(fragments[fragments.length - 1].slice(0, 12));
+      }
+      if (keywords.length === 0) {
+        keywords.push(state.startingPoint.slice(0, 12));
+      }
+      if (state.stuckLayer !== null && keywords.length < 3) {
+        keywords.push('言葉の種');
+      }
+
+      const hypothesisComment = state.stuckLayer !== null
+        ? `「${deepest.slice(0, 28)}${deepest.length > 28 ? '…' : ''}」という流れから、あなたが大切にしている感覚の輪郭が少しずつ見えてきているのかもしれません。第${state.stuckLayer}層で立ち止まった場所にも、まだ言葉になりきっていない大事な思いが眠っていそうです。`
+        : `いちばん深い層で出てきた「${deepest.slice(0, 32)}${deepest.length > 32 ? '…' : ''}」という言葉に、あなたの価値観の核が表れているのかもしれません。表層の興味の奥にある、この視点を軸にしてみると面白い発見がありそうです。`;
+
+      const reasonPart = state.answers.length > 0
+        ? state.answers[state.answers.length - 1].text.replace(/[。．]+$/, '')
+        : 'そこに自分なりの大切な価値観が隠れていると感じている';
+
+      const seedStatement = `私は「${state.startingPoint}」ということに強く惹かれている。なぜなら、その奥には「${reasonPart}」という思いがあるからだ。だからこそ大学では、この問いをさらに深めながら実践的に学び、形にしていきたい。`;
+
+      return { keywords, hypothesisComment, seedStatement };
+    }
+
+    function applyAIInsights({ keywords, hypothesisComment, seedStatement }) {
+      state.aiKeywords = keywords;
+      state.aiHypothesis = hypothesisComment;
+      state.aiSeedStatement = seedStatement;
+
+      el.aiKeywordsList.innerHTML = keywords
+        .map(
+          (kw) => `
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400/20 to-emerald-400/20 border border-amber-300/45 text-amber-100 font-rounded font-bold text-sm">
+            <span class="text-amber-300 text-xs">✦</span>
+            ${escapeHtml(kw)}
+          </span>`
+        )
+        .join('');
+
+      el.aiHypothesisComment.textContent = hypothesisComment;
+      el.inputSeedStatement.value = seedStatement;
+
+      el.aiLoading.classList.add('hidden');
+      el.aiResultContent.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // テキストコピー機能（iFrame環境でも確実に動く execCommand 併用）
+    // =========================================================================
+    function handleCopyResult() {
+      const seedText = el.inputSeedStatement.value.trim();
+      const lines = [
+        '【5 Whys ラリー｜なぜの階段マップ】',
+        `出発点：${state.startingPoint}`,
+        ...state.answers.map((a) => `第${a.level}層（${a.name}）：${a.text}`),
+      ];
+
+      if (state.stuckLayer !== null) {
+        lines.push(`✦ 第${state.stuckLayer}層：まだ言葉になっていない大事なものがある場所`);
+      }
+
+      if (state.aiKeywords.length > 0) {
+        lines.push('', `【最深層の仮説キーワード】`, state.aiKeywords.map((k) => `#${k}`).join(' '));
+      }
+
+      if (seedText) {
+        lines.push('', '【志望理由の種文】', seedText);
+      }
+
+      const fullText = lines.join('\n');
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = fullText;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast('マップと種文をコピーしました');
+      } catch (_e) {
+        showToast('コピーできませんでした。テキストを選択してコピーしてください');
+      }
+    }
+
+    function showToast(message) {
+      el.toastMessage.textContent = message;
+      el.toast.classList.add('toast-visible');
+      setTimeout(() => {
+        el.toast.classList.remove('toast-visible');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // スタート画面へのリセット
+    // =========================================================================
+    function resetToStart() {
+      stopLayerTimer();
+      state.currentLayerIndex = 0;
+      state.answers = [];
+      state.stuckLayer = null;
+      state.stuckDraft = '';
+
+      setBackground('surface');
+      document.body.style.color = '#3b2f26';
+
+      el.screenExplore.classList.add('hidden');
+      el.screenResult.classList.add('hidden');
+      el.screenStart.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // HTMLエスケープ用ヘルパー
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 起動
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

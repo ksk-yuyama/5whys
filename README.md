@@ -109,7 +109,13 @@ CSSを作り直す：`sh _dev/build_css.sh`（tailwindcss@3.4.17 を npx で取�
 
 ## 公開中
 
-（まだ。公開したらURL・デプロイID・シートIDをここに書く）
+| 項目 | 値 |
+|---|---|
+| エディタ | https://script.google.com/d/168LAxvPfwV6WqXkIwVSWo6qYr4X32B5mAW5RTRxke2FJCAgmnuYbiieD/edit （2026-11-30 clasp create・push 済み） |
+| 参加者のURL | （デプロイ後に書く）`…/exec?event=イベントID` |
+| デプロイID | （デプロイ後に書く） |
+| シート | （setupSheets のあとに書く） |
+| ドライブ `02_本番/` の写し | `index.html` `Code.js` `README.md`（2026-11-30） |
 
 ## 未決
 

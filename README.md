@@ -112,10 +112,13 @@ CSSを作り直す：`sh _dev/build_css.sh`（tailwindcss@3.4.17 を npx で取�
 | 項目 | 値 |
 |---|---|
 | エディタ | https://script.google.com/d/168LAxvPfwV6WqXkIwVSWo6qYr4X32B5mAW5RTRxke2FJCAgmnuYbiieD/edit （2026-11-30 clasp create・push 済み） |
-| 参加者のURL | （デプロイ後に書く）`…/exec?event=イベントID` |
-| デプロイID | （デプロイ後に書く） |
-| シート | （setupSheets のあとに書く） |
+| 参加者のURL | https://script.google.com/macros/s/AKfycby5xQZLjA4-V_wrvNKtcRctVGYiiTGZfEhm88G4dx7DlL8bLVOFRn1a_hqUnK6i3mpTyQ/exec?event=イベントID |
+| デプロイID | `AKfycby5xQZLjA4-V_wrvNKtcRctVGYiiTGZfEhm88G4dx7DlL8bLVOFRn1a_hqUnK6i3mpTyQ`（@2 2026-11-30） |
+| シート | `2026_MK_5Whysラリー`（`10K0CWipLUG273VLT9ajX6MY04HrvvmFwZnMF4fdRbDM`。湯山さんのマイドライブ・共有なし） |
 | ドライブ `02_本番/` の写し | `index.html` `Code.js` `README.md`（2026-11-30） |
+
+- 2026-11-30 公開版で確認済み：`test` イベントの読み込み、5層まで降りる、本物の Gemini（約30秒で完了。キーワード3つ・仮説コメント）、種を埋めて保存。スマホ実機は未確認
+- 2026-11-30 「記録」シートにチェックボックスの入力規則を付けたら、空の行に FALSE が入り、最初の記録が1001行目に入った。入力規則を外して空の行を消し、`setupSheets` からも外した（イベントの `is_open` だけ残す）
 
 ## 未決
 

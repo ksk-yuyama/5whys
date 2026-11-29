@@ -213,10 +213,7 @@ function setupSheets() {
   // チェックボックスは「入力規則」だけ付ける（insertCheckboxes は空の行に FALSE を入れ、追記が1001行目以降になるため）
   const checkbox = SpreadsheetApp.newDataValidation().requireCheckbox().build();
   ev.getRange(2, HEADERS.event.indexOf('is_open') + 1, ev.getMaxRows() - 1, 1).setDataValidation(checkbox);
-  const run = ss.getSheetByName(SHEETS.run);
-  ['consent', 'needs_review'].forEach(c => {
-    run.getRange(2, HEADERS.run.indexOf(c) + 1, run.getMaxRows() - 1, 1).setDataValidation(checkbox);
-  });
+  // 「記録」にはチェックボックスを付けない（2026-11-30 本番で、空の行に FALSE が入り、最初の記録が1001行目に追記された）
   const first = ss.getSheetByName('シート1');
   if (first && ss.getSheets().length > 1 && first.getLastRow() === 0) ss.deleteSheet(first);
   Logger.log('シート：' + ss.getUrl());
